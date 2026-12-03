@@ -39,6 +39,7 @@ The official Reze theme palette combines two expressive dimensions:
 - **Waybar** — Status bar
 - **Walker** — Application launcher
 - **Vencord** — Discord client modification
+- **@OldJobobo** — original base for `vencord.theme.css` (Reze Discord, v0.4.0)
 
 ---
 

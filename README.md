@@ -9,17 +9,18 @@ Reze is a dark atmospheric Omarchy theme inspired by Tatsuki Fujimoto's *Chainsa
 ## Install
 
 ### Option 1: Complete local install (Recommended)
-For a complete install with automatic backups, VS Code theme extension synchronization, transparent background window rules, and a clean uninstall path, run:
+For a complete install with automatic backups, Lua configs, VS Code theme extension synchronization, transparent background window rules, and a clean uninstall path, run:
 
 ```bash
 ./install.sh
 ```
 
-- Installs Reze as an Omarchy theme matching official template specifications.
+- Installs Reze as a user-owned Omarchy theme, including `hyprland.lua`, `gum_env.lua`, `neovim.lua`, and `helix.toml`.
 - Configures Kitty, Alacritty, Ghostty, Foot, and Warp with clean transparent backgrounds (`background_opacity 0.80`).
-- Configures Hyprland with chromatic border gradients (`#46416A` -> `#855E8D` -> `#94BA81`) and transparency rules for VS Code, Cursor, and VSCodium.
+- Configures Hyprland with chromatic border gradients (`#8B84B8` -> `#855E8D` -> `#94BA81`) and transparency rules for VS Code, Cursor, and VSCodium.
 - Automatically generates and synchronizes the rich Reze color theme extension for VS Code / Cursor.
-- Creates automatic backups of previous theme, wallpaper, and editor settings.
+- Backs up the previous theme, wallpaper, Waybar, Cliamp, and editor settings. `./uninstall.sh` restores all of them.
+- Installs the terminal templates in `~/.config/omarchy/themed/`. Those templates are global, so while Reze is installed they also set the `0.80` terminal opacity for other Omarchy themes. `./uninstall.sh` restores the previous templates.
 
 Restore previous configuration at any time with:
 
@@ -33,6 +34,11 @@ To install directly from the remote git repository:
 ```bash
 omarchy-theme-install https://github.com/Johnyyd/omarchy-reze-theme
 ```
+
+Omarchy treats repository-installed themes as untrusted and will not stage their Lua
+files or `vscode.json`. Option 2 still gets the correct palette, shell, and generated
+terminal/Helix configs, but not the custom `hyprland.lua` transparency rules or the
+Waybar/Cliamp changes. Use Option 1 if you want those.
 
 ## What's Included
 

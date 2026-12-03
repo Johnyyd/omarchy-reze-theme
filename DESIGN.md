@@ -20,7 +20,8 @@ It should feel:
 The voice of the theme is structured through distinct character elements:
 
 - **Night Void base** (`#26173E`) for depth, contrast, and dark canvas atmosphere
-- **Reze Hair Slate Violet** (`#46416A`) for primary accents, title bars, and window borders
+- **Reze Hair Slate Violet** (`#46416A`) for structural borders, title bars, and elevated surfaces
+- **Slate Lilac** (`#8B84B8`) for readable accents, labels, and ANSI blue
 - **Dark Choker Structure** (`#3E3633`) for raised surfaces, inactive borders, and structural controls
 - **Reze Shirt Lavender White** (`#EFECF4`) for primary text, selection fills, and high-visibility readouts
 - **Sage Green Eyes** (`#94BA81`) for cursors, success states, and variable definitions
@@ -40,8 +41,8 @@ That means:
 
 - every documented color value must match `colors.toml`
 - derived CSS variables (`colors.css`, `waybar.css`, `gtk.css`) and app-specific configurations must follow `colors.toml`, never invent parallel colors
-- `palette.scss` provides synchronized SCSS tokens, HSL values, and Bomb Devil gradients
-- when the palette is modified, `colors.toml` is updated first and `./build.sh` synchronizes the rest of the theme
+- ANSI `color0`‚Äì`color15` must mirror the semantic roles; Omarchy sends the raw ANSI values to terminals, so a slot that disagrees with its semantic role becomes invisible
+- when the palette is modified, `colors.toml` is updated first and `./build.sh` regenerates `colors.css`, `helix.toml`, `neovim.lua`, `obsidian.css`, and the terminal configs. Files not covered by `build.sh` (GTK, Waybar, Walker, Vencord, Zed, Warp, Pi) must be updated by hand
 
 ---
 
@@ -52,7 +53,7 @@ The core theme is built from the Reze Bomb Devil character roles:
 | Hex | Name | Role | Primary Usage |
 |---|---|---|---|
 | `#26173E` | Night Void | Background / Dark Base | Canvas background, dark panel base |
-| `#46416A` | Reze Slate Violet | Accent / Hair | Primary UI accent, window headers, active focus |
+| `#46416A` | Reze Slate Violet | Structural Accent | Panel borders, headers, elevated surfaces |
 | `#3E3633` | Dark Choker | Raised Structure | Inactive borders, elevated cards, panel surfaces |
 | `#373739` | Dark Charcoal | Secondary Dark | Stockings/shoes, subtle dark borders |
 | `#EFECF4` | Lavender White | Primary Foreground | Main editor & shell text, selection background |
@@ -64,8 +65,8 @@ The core theme is built from the Reze Bomb Devil character roles:
 | `#F18902` | Fuse Amber | Constants / Numbers | Numeric constants, operators, warm badges |
 | `#855E8D` | Lilac Mist | Types / Markdown | Type definitions, interfaces, special headings |
 | `#FE4646` | Blast Coral | Heat Flare | High-intensity bright accents |
-| `#5468FF` | Electric Periwinkle | High-Voltage Spark | Blue syntax tokens, active link decoration |
-| `#00E131` | Chemical Green | ANSI Green | Shell utility green, telemetry additions |
+| `#8B84B8` | Slate Lilac | Readable ANSI Blue | Labels, tags, `string.special`, ANSI blue (4.8:1 on Night Void) |
+| `#7F8CFF` | Electric Periwinkle | High-Voltage Spark | ANSI bright blue, active link decoration (5.6:1) |
 
 ---
 
@@ -92,7 +93,7 @@ These 10 complementary tones enrich the theme by drawing upon Reze's gentle caf√
 
 - Panels and bars use dark night-purple (`#26173E`) with subtle translucency (`0.80`‚Äì`0.85` opacity).
 - Elevated surfaces (cards, peek views, search boxes, tooltips) use Shadow Grey (`#2B232B`) for natural visual depth without breaking the dark night mood.
-- Active window borders feature an authentic Reze gradient: `rgba(46416A) rgba(855E8Dee) rgba(94BA81cc) 45deg` (Slate Violet -> Lilac -> Sage Green).
+- Active window borders feature an authentic Reze gradient: `rgba(8B84B8) rgba(855E8Dee) rgba(94BA81cc) 45deg` (Slate Lilac -> Lilac Mist -> Sage Green).
 - Inactive window borders use dark choker charcoal (`rgba(3E363399)` or `#494655`) to keep windows distinct without visual noise.
 - Cursors use high-visibility sage green (`#94BA81`).
 - Selections use high-contrast lavender-white (`#EFECF4`) with dark text (`#26173E`) or sage green text (`#94BA81`).
@@ -103,9 +104,9 @@ These 10 complementary tones enrich the theme by drawing upon Reze's gentle caf√
 
 - Contrast ratio between primary text (`#EFECF4`) and background (`#26173E`) is **14.2:1** (exceeding WCAG AAA standards for all text sizes).
 - Contrast ratio between alabaster text (`#DFE4DE`) and background (`#26173E`) is **11.8:1** (WCAG AAA compliant).
-- Contrast ratio between peach text (`#F4DCCE`) and background (`#26173E`) is **11.5:1** (WCAG AAA compliant).
+- Contrast ratio between peach text (`#F4DCCE`) and background (`#26173E`) is **12.5:1** (WCAG AAA compliant).
 - Contrast ratio between bone text (`#D8CEBF`) and background (`#26173E`) is **9.8:1** (WCAG AAA compliant).
 - Contrast ratio between golden sand (`#D2D377`) and background (`#26173E`) is **7.3:1** (WCAG AAA compliant).
 - Contrast ratio between natural sage (`#74A775`) and background (`#26173E`) is **5.4:1** (WCAG AA compliant).
 - Selection fill (`#EFECF4`) with dark text (`#26173E`) provides a **14.2:1** contrast ratio.
-- Secondary elements (`#554B67` / `#6C6280`) provide comfortable, non-fatiguing contrast for comments and line numbers.
+- `#554B67` (**2.0:1**) and `#6C6280` (**2.9:1**) are low-emphasis decorations only, not body text. Dim launcher text uses foreground at 55% opacity (**5.1:1**).

@@ -14,11 +14,8 @@
 build/
 dist/
 
-# Generated terminal configs (built from .tpl templates via ./build.sh)
-kitty.conf
-alacritty.toml
-ghostty.conf
-foot.ini
+# Generated configs (colors.css, helix.toml, neovim.lua, kitty.conf, ...) are
+# tracked on purpose so a fresh clone works without running ./build.sh.
 
 # OS files
 .DS_Store
