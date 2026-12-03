@@ -12,10 +12,10 @@ return {
         lighter_bg = "#554b67",
 
         fg = "#EFECF4",
-        dark_fg = "#554b67",
+        dark_fg = "#9488AE",
         light_fg = "#EFECF4",
         bright_fg = "#EFECF4",
-        muted = "#554b67",
+        muted = "#9488AE",
 
         red = "#FF003C",
         yellow = "#EAE43E",

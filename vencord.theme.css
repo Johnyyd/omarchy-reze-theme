@@ -14,7 +14,7 @@
   --color05: #855E8D;
   --color06: #94BA81;
   --color07: #EFECF4;
-  --color08: #554B67;
+  --color08: #9488AE;
   --color09: #FF003C;
   --color10: #94BA81;
   --color11: #EAE43E;
@@ -30,17 +30,17 @@
   --sm-panel-top: #3E3633;
   --sm-text: #EFECF4;
   --sm-text-soft: #F4DCCE;
-  --sm-muted: #554B67;
+  --sm-muted: #9488AE;
   --sm-text-pink: #FF003C;
   --sm-name-pink: #EAE43E;
   --sm-pink: #FF003C;
   --sm-pink-bright: #EAE43E;
   --sm-pink-frost: color-mix(in srgb, var(--color01) 18%, transparent);
   --sm-pink-line: color-mix(in srgb, var(--color01) 38%, transparent);
-  --sm-green: #855E8D;
-  --sm-green-bright: #855E8D;
+  --sm-green: #94BA81;
+  --sm-green-bright: #94BA81;
   --sm-green-frost: color-mix(in srgb, var(--color02) 12%, transparent);
-  --sm-green-line: color-mix(in srgb, var(--color06) 30%, transparent);
+  --sm-green-line: color-mix(in srgb, var(--color02) 30%, transparent);
   --sm-cream: #EAE43E;
   --sm-shell: color-mix(in srgb, var(--sm-bg) 82%, transparent);
   --sm-shell-strong: color-mix(in srgb, var(--sm-bg) 92%, black);
@@ -100,8 +100,8 @@
   --text-brand: var(--sm-text-pink) !important;
   --header-primary: var(--color15) !important;
   --header-secondary: var(--sm-text-soft) !important;
-  --channels-default: var(--color14) !important;
-  --channels-default-muted: color-mix(in srgb, var(--color14) 58%, transparent) !important;
+  --channels-default: var(--sm-text-soft) !important;
+  --channels-default-muted: color-mix(in srgb, var(--sm-text-soft) 58%, transparent) !important;
   --channels-default-unread: var(--sm-pink-bright) !important;
   --interactive-normal: var(--sm-text) !important;
   --interactive-hover: var(--sm-text) !important;
@@ -344,8 +344,8 @@ a[data-list-item-id^="channels___"] svg,
 a[data-list-item-id^="channels___"] svg path,
 a[data-list-item-id^="threads___"] svg,
 a[data-list-item-id^="threads___"] svg path {
-  color: var(--color14) !important;
-  fill: var(--color14) !important;
+  color: var(--sm-text-soft) !important;
+  fill: var(--sm-text-soft) !important;
 }
 
 [class*="modeSelected_"] [class*="name_"],
@@ -367,7 +367,7 @@ a[data-list-item-id^="channels___"]:not([class*="modeUnread"]):not([aria-selecte
 a[data-list-item-id^="threads___"]:not([class*="modeUnread"]):not([aria-selected="true"]) [class*="name"] *,
 li[class*="containerDefault"]:not([class*="modeUnread"]):not([class*="selected"]):not([class*="modeSelected"]) [class*="name"] *,
 #channels [class*="name__"] {
-  color: var(--color14) !important;
+  color: var(--sm-text-soft) !important;
 }
 
 [class*="modeUnread"] [class*="icon__"],
@@ -499,7 +499,7 @@ a[data-list-item-id^="threads___"][class*="modeUnread"] svg path,
   background:
     linear-gradient(90deg, color-mix(in srgb, var(--color02) 7%, var(--sm-panel)) 0%, transparent 100%) !important;
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--color06) 18%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--color02) 18%, transparent),
     0 8px 18px rgba(0, 0, 0, 0.18) !important;
 }
 

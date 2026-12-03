@@ -6,7 +6,10 @@ background       = "#26173E"
 background-alpha = 0.85
 text             = "#EFECF4"
 placeholder      = "#9488AE"
+active           = "#FF003C"
 scale-with-font  = true
+size-horizontal  = 26
+size-vertical    = 28
 border           = "#46416A"
 border-active    = "hyprland.active-border"
 
@@ -145,7 +148,7 @@ border-error     = "#FF003C"
 border-alpha     = 0.88
 scrim            = "#26173E"
 scrim-alpha      = 0.66
-accent           = "#46416A"
+accent           = "#8B84B8"
 
 [lock]
 background       = "#26173E"

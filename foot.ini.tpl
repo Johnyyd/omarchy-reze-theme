@@ -16,7 +16,7 @@ regular5={{ magenta }}
 regular6={{ cyan }}
 regular7={{ foreground }}
 
-bright0={{ muted }}
+bright0={{ color8 }}
 bright1={{ bright_red }}
 bright2={{ bright_green }}
 bright3={{ bright_yellow }}

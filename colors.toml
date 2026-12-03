@@ -27,7 +27,7 @@ color6 = "#94BA81"
 color7 = "#EFECF4"
 
 # Bright colors (ANSI 8-15)
-color8 = "#554B67"
+color8 = "#9488AE"
 color9 = "#FF003C"
 color10 = "#94BA81"
 color11 = "#EAE43E"
@@ -42,9 +42,10 @@ mode = "dark"
 bg = "#26173E"
 lighter_bg = "#554b67"
 selection = "#EFECF4"
-# Readable low-emphasis text; dark_fg remains structural steel blue / muted purple.
-muted = "#554b67"
-dark_fg = "#554b67"
+# Readable low-emphasis text (5.02:1 on the Night Void background).
+# lighter_bg stays #554B67 and is for fills/borders, not text.
+muted = "#9488AE"
+dark_fg = "#9488AE"
 fg = "#EFECF4"
 light_fg = "#EFECF4"
 soft_fg = "#F4DCCE"

@@ -20,7 +20,7 @@
   /* Semantic heading colors (Reze Bomb Arc Palette) */
   --text-title-h1: #94BA81;
   --text-title-h2: #FE4646;
-  --text-title-h3: #855E8D;
+  --text-title-h3: #8B84B8;
   --text-title-h4: #EAE43E;
   --text-title-h5: #F18902;
   --text-title-h6: #D8CEBF;
@@ -33,8 +33,8 @@
   --interactive-accent-hover: #EAE43E;
 
   /* Muted text */
-  --text-muted: #855E8D;
-  --text-faint: #554B67;
+  --text-muted: #9488AE;
+  --text-faint: #8B84B8;
 
   /* Code */
   --code-normal: #EFECF4;
@@ -97,11 +97,11 @@
 .cm-s-obsidian span.cm-keyword { color: #FE4646; font-weight: bold; }
 .cm-s-obsidian span.cm-string { color: #74A775; }
 .cm-s-obsidian span.cm-number { color: #D2D377; }
-.cm-s-obsidian span.cm-comment { color: #855E8D; font-style: italic; }
+.cm-s-obsidian span.cm-comment { color: #9488AE; font-style: italic; }
 .cm-s-obsidian span.cm-operator { color: #FE4646; }
 .cm-s-obsidian span.cm-def { color: #D8CEBF; }
 .cm-s-obsidian span.cm-variable { color: #EFECF4; }
-.cm-s-obsidian span.cm-property { color: #855E8D; }
+.cm-s-obsidian span.cm-property { color: #8B84B8; }
 
 /* Links */
 .markdown-rendered a, .cm-link {

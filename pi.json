@@ -16,7 +16,7 @@
     "color5": "#855E8D",
     "color6": "#94BA81",
     "color7": "#EFECF4",
-    "color8": "#554B67",
+    "color8": "#9488AE",
     "color9": "#FF003C",
     "color10": "#94BA81",
     "color11": "#EAE43E",
@@ -31,8 +31,8 @@
     "panelError": "#26173E",
     "border": "#EAE43E",
     "borderMuted": "#3E3633",
-    "mutedText": "#554B67",
-    "dimText": "#554B67"
+    "mutedText": "#9488AE",
+    "dimText": "#9488AE"
   },
   "colors": {
     "accent": "accent",

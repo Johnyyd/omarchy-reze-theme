@@ -40,7 +40,7 @@ cyan = "{{ cyan }}"
 white = "{{ foreground }}"
 
 [colors.bright]
-black = "{{ muted }}"
+black = "{{ color8 }}"
 red = "{{ bright_red }}"
 green = "{{ bright_green }}"
 yellow = "{{ bright_yellow }}"
