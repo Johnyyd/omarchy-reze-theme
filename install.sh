@@ -5,9 +5,9 @@ repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 theme_name=reze
 theme_dir="$HOME/.config/omarchy/themes/$theme_name"
 template_dir="$HOME/.config/omarchy/themed"
-template_path="$template_dir/kitty.conf.tpl"
 state_dir="$HOME/.local/state/omarchy-reze-theme"
 backup_dir="$state_dir/backups/$(date +%Y%m%d-%H%M%S)-$$"
+backup_retention=${REZE_BACKUP_RETENTION:-3}
 current_theme_file="$HOME/.local/state/omarchy/current/theme.name"
 current_background_link="$HOME/.local/state/omarchy/current/background"
 runtime_theme_dir="$HOME/.local/state/omarchy/current/theme"
@@ -47,6 +47,20 @@ mark_created() {
   printf '%s\n' "$1" >> "$backup_dir/files.created"
 }
 
+# Keep only the most recent backups. The current backup is never removed, even
+# if its timestamp is older than one from a previous clock change.
+prune_backups() {
+  local keep=$backup_retention i=0 d
+  [[ $keep =~ ^[0-9]+$ ]] || keep=3
+  (( keep >= 1 )) || keep=1
+  while IFS= read -r d; do
+    i=$((i + 1))
+    if (( i > keep )) && [[ $d != "$backup_dir" ]]; then
+      rm -rf -- "$d"
+    fi
+  done < <(find "$state_dir/backups" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' 2>/dev/null | sort -rn | cut -d' ' -f2-)
+}
+
 backup_external_file "$HOME/.config/waybar/style.css" waybar-style.css
 backup_external_file "$HOME/.config/waybar/config.jsonc" waybar-config.jsonc
 backup_external_file "$HOME/.config/cliamp/config.toml" cliamp-config.toml
@@ -61,8 +75,13 @@ printf '%s\n' "$previous_theme" > "$backup_dir/previous-theme"
 previous_background=$(readlink -f "$current_background_link" 2>/dev/null || true)
 printf '%s\n' "$previous_background" > "$backup_dir/previous-background"
 
+# Runtime theme is derived state. Keep its top-level files for the uninstall
+# fallback, but skip backgrounds: they are the bulk of the size and can be
+# restored from the previous theme directory or the saved background path.
 if [[ -d $runtime_theme_dir ]]; then
-  cp -a "$runtime_theme_dir" "$backup_dir/runtime-theme"
+  mkdir -p "$backup_dir/runtime-theme"
+  find "$runtime_theme_dir" -mindepth 1 -maxdepth 1 ! -name backgrounds \
+    -exec cp -a -- {} "$backup_dir/runtime-theme/" \;
 fi
 
 for settings_path in "${vscode_settings[@]}"; do
@@ -105,6 +124,7 @@ config_files=(
   preview.png preview-unlock.png unlock.png
   vencord.theme.css
   fastfetch-logo.png
+  .omarchy-theme.yml
   backgrounds/
 )
 
@@ -120,9 +140,8 @@ for tpl in "${template_files[@]}"; do
   fi
 done
 
-find "$repo_dir" -maxdepth 1 -type f -printf '%f\n' | sort > "$backup_dir/installed-files"
-
 printf '%s\n' "$backup_dir" > "$state_dir/latest-backup"
+prune_backups
 
 omarchy theme set "$theme_name"
 

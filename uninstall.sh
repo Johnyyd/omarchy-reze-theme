@@ -3,7 +3,6 @@ set -Eeuo pipefail
 
 theme_name=reze
 theme_dir="$HOME/.config/omarchy/themes/$theme_name"
-template_path="$HOME/.config/omarchy/themed/kitty.conf.tpl"
 state_dir="$HOME/.local/state/omarchy-reze-theme"
 latest_file="$state_dir/latest-backup"
 current_theme_file="$HOME/.local/state/omarchy/current/theme.name"
@@ -52,7 +51,7 @@ if [[ -n $previous_theme ]]; then
     rm -rf -- "$runtime_theme_dir"
     if [[ -d $backup_dir/runtime-theme ]]; then
       mkdir -p "$(dirname -- "$runtime_theme_dir")"
-      cp -a "$backup_dir/runtime-theme" "$runtime_theme_dir"
+      cp -aT "$backup_dir/runtime-theme" "$runtime_theme_dir"
     fi
     rm -f -- "$current_theme_file"
   fi
@@ -60,7 +59,7 @@ else
   rm -rf -- "$runtime_theme_dir"
   if [[ -d $backup_dir/runtime-theme ]]; then
     mkdir -p "$(dirname -- "$runtime_theme_dir")"
-    cp -a "$backup_dir/runtime-theme" "$runtime_theme_dir"
+    cp -aT "$backup_dir/runtime-theme" "$runtime_theme_dir"
   fi
   rm -f -- "$current_theme_file"
 fi
@@ -94,16 +93,22 @@ if [[ -f $backup_dir/files.created ]]; then
 fi
 
 # Compatibility with backups written before external-file tracking existed.
+# Only remove the config when it is exactly the single line written by the old
+# installer; a real user config that also mentions "reze" is left untouched.
 if [[ ! -f $backup_dir/files.manifest && ! -f $backup_dir/files.created ]]; then
   rm -f -- "$HOME/.config/cliamp/themes/reze.toml"
-  if [[ -f "$HOME/.config/cliamp/config.toml" ]] && grep -q "reze" "$HOME/.config/cliamp/config.toml" 2>/dev/null; then
-    rm -f -- "$HOME/.config/cliamp/config.toml"
+  cliamp_config="$HOME/.config/cliamp/config.toml"
+  if [[ -f $cliamp_config ]]; then
+    config_lines=$(grep -cvE '^[[:space:]]*$' "$cliamp_config" || true)
+    if [[ $config_lines -eq 1 ]] && grep -qxE '[[:space:]]*theme[[:space:]]*=[[:space:]]*"reze"[[:space:]]*' "$cliamp_config"; then
+      rm -f -- "$cliamp_config"
+    fi
   fi
 fi
 
 previous_background=$(<"$backup_dir/previous-background")
 if [[ -f $previous_background ]]; then
-  omarchy theme bg set "$previous_background"
+  omarchy theme bg set "$previous_background" 2>/dev/null || true
 fi
 
 # Restart Hyprland, terminal, and Waybar to apply restored config
@@ -111,5 +116,11 @@ omarchy-restart-hyprctl 2>/dev/null || true
 omarchy-restart-terminal 2>/dev/null || true
 killall -SIGUSR2 waybar 2>/dev/null || true
 
+# The backup has been consumed. Remove it so repeated install/uninstall cycles
+# do not leave old copies behind.
+rm -rf -- "$backup_dir"
 rm -f -- "$latest_file"
+rmdir -- "$state_dir/backups" 2>/dev/null || true
+rmdir -- "$state_dir" 2>/dev/null || true
+
 echo "Reze theme removed and the previous configuration restored."
