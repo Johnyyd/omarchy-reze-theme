@@ -18,7 +18,7 @@
 @define-color color14 #fe4646;
 @define-color color15 #5468FF;
 
-@define-color selected-text @accent;
+@define-color selected-text @foreground;
 @define-color text @foreground;
 @define-color border alpha(@accent, 0.3);
 @define-color frame alpha(@foreground, 0.12);

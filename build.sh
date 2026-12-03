@@ -126,133 +126,141 @@ echo "✅ Generated colors.css"
 
 # 2. Generate shell.toml (selected colors section)
 # We'll use sed to update specific sections in-place
+# Use #[A-Fa-f0-9]\{6\} to match exactly 6 hex digits (not zero)
+# For shell.toml selected-text, use foreground (not selection_foreground) for readability on subtle selected background
 sed -i \
-    -e "s/selected-color        = \"#[A-Fa-f0-9]*\"/selected-color        = \"$SEL_BG\"/" \
-    -e "s/selected-border       = \"#[A-Fa-f0-9]*\"/selected-border       = \"$SEL_BG\"/" \
-    -e "s/selected-background       = \"#[A-Fa-f0-9]*\"/selected-background       = \"$SEL_BG\"/g" \
-    -e "s/selected-text             = \"#[A-Fa-f0-9]*\"/selected-text             = \"$SEL_FG\"/g" \
-    -e "s/selected-border           = \"#[A-Fa-f0-9]*\"/selected-border           = \"$SEL_BG\"/g" \
-    -e "s/countdown        = \"#[A-Fa-f0-9]*\"/countdown        = \"$SEL_BG\"/" \
-    -e "s/selection        = \"#[A-Fa-f0-9]*\"/selection        = \"$SEL_BG\"/" \
+    -e "s/selected-color        = \"#[A-Fa-f0-9]\{6\}\"/selected-color        = \"$SEL_BG\"/" \
+    -e "s/selected-border       = \"#[A-Fa-f0-9]\{6\}\"/selected-border       = \"$SEL_BG\"/" \
+    -e "s/selected-background       = \"#[A-Fa-f0-9]\{6\}\"/selected-background       = \"$SEL_BG\"/g" \
+    -e "s/selected-text             = \"#[A-Fa-f0-9]\{6\}\"/selected-text             = \"$FG\"/g" \
+    -e "s/selected-border           = \"#[A-Fa-f0-9]\{6\}\"/selected-border           = \"$SEL_BG\"/g" \
+    -e "s/countdown        = \"#[A-Fa-f0-9]\{6\}\"/countdown        = \"$SEL_BG\"/" \
+    -e "s/selection        = \"#[A-Fa-f0-9]\{6\}\"/selection        = \"$SEL_BG\"/" \
     "$REPO_DIR/shell.toml"
 
 echo "✅ Updated shell.toml selection colors"
 
 # 3. Generate neovim.lua palette
+# Use #[A-Fa-f0-9]\{6\} to match exactly 6 hex digits (not zero)
 sed -i \
-    -e "s/bg = \"#[A-Fa-f0-9]*\"/bg = \"$BG\"/" \
-    -e "s/dark_bg = \"#[A-Fa-f0-9]*\"/dark_bg = \"$BG\"/" \
-    -e "s/darker_bg = \"#[A-Fa-f0-9]*\"/darker_bg = \"$BG\"/" \
-    -e "s/lighter_bg = \"#[A-Fa-f0-9]*\"/lighter_bg = \"$LIGHTER_BG\"/" \
-    -e "s/fg = \"#[A-Fa-f0-9]*\"/fg = \"$FG\"/" \
-    -e "s/dark_fg = \"#[A-Fa-f0-9]*\"/dark_fg = \"$DARK_FG\"/" \
-    -e "s/light_fg = \"#[A-Fa-f0-9]*\"/light_fg = \"$FG\"/" \
-    -e "s/bright_fg = \"#[A-Fa-f0-9]*\"/bright_fg = \"$FG\"/" \
-    -e "s/muted = \"#[A-Fa-f0-9]*\"/muted = \"$MUTED\"/" \
-    -e "s/red = \"#[A-Fa-f0-9]*\"/red = \"$RED\"/" \
-    -e "s/yellow = \"#[A-Fa-f0-9]*\"/yellow = \"$YELLOW\"/" \
-    -e "s/orange = \"#[A-Fa-f0-9]*\"/orange = \"$ORANGE\"/" \
-    -e "s/green = \"#[A-Fa-f0-9]*\"/green = \"$GREEN\"/" \
-    -e "s/cyan = \"#[A-Fa-f0-9]*\"/cyan = \"$CYAN\"/" \
-    -e "s/blue = \"#[A-Fa-f0-9]*\"/blue = \"$BLUE\"/" \
-    -e "s/magenta = \"#[A-Fa-f0-9]*\"/magenta = \"$MAGENTA\"/" \
-    -e "s/brown = \"#[A-Fa-f0-9]*\"/brown = \"$BROWN\"/" \
-    -e "s/bright_red = \"#[A-Fa-f0-9]*\"/bright_red = \"$RED\"/" \
-    -e "s/bright_yellow = \"#[A-Fa-f0-9]*\"/bright_yellow = \"$ORANGE\"/" \
-    -e "s/bright_green = \"#[A-Fa-f0-9]*\"/bright_green = \"$GREEN\"/" \
-    -e "s/bright_cyan = \"#[A-Fa-f0-9]*\"/bright_cyan = \"$CYAN\"/" \
-    -e "s/bright_blue = \"#[A-Fa-f0-9]*\"/bright_blue = \"$BLUE\"/" \
-    -e "s/bright_magenta = \"#[A-Fa-f0-9]*\"/bright_magenta = \"$MAGENTA\"/" \
-    -e "s/accent = \"#[A-Fa-f0-9]*\"/accent = \"$ACCENT\"/" \
-    -e "s/cursor = \"#[A-Fa-f0-9]*\"/cursor = \"$CURSOR\"/" \
-    -e "s/foreground = \"#[A-Fa-f0-9]*\"/foreground = \"$FG\"/" \
-    -e "s/background = \"#[A-Fa-f0-9]*\"/background = \"$BG\"/" \
-    -e "s/selection = \"#[A-Fa-f0-9]*\"/selection = \"$SEL_BG\"/" \
-    -e "s/selection_foreground = \"#[A-Fa-f0-9]*\"/selection_foreground = \"$SEL_FG\"/" \
-    -e "s/selection_background = \"#[A-Fa-f0-9]*\"/selection_background = \"$SEL_BG\"/" \
+    -e "s/bg = \"#[A-Fa-f0-9]\{6\}\"/bg = \"$BG\"/" \
+    -e "s/dark_bg = \"#[A-Fa-f0-9]\{6\}\"/dark_bg = \"$BG\"/" \
+    -e "s/darker_bg = \"#[A-Fa-f0-9]\{6\}\"/darker_bg = \"$BG\"/" \
+    -e "s/lighter_bg = \"#[A-Fa-f0-9]\{6\}\"/lighter_bg = \"$LIGHTER_BG\"/" \
+    -e "s/fg = \"#[A-Fa-f0-9]\{6\}\"/fg = \"$FG\"/" \
+    -e "s/dark_fg = \"#[A-Fa-f0-9]\{6\}\"/dark_fg = \"$DARK_FG\"/" \
+    -e "s/light_fg = \"#[A-Fa-f0-9]\{6\}\"/light_fg = \"$FG\"/" \
+    -e "s/bright_fg = \"#[A-Fa-f0-9]\{6\}\"/bright_fg = \"$FG\"/" \
+    -e "s/muted = \"#[A-Fa-f0-9]\{6\}\"/muted = \"$MUTED\"/" \
+    -e "s/red = \"#[A-Fa-f0-9]\{6\}\"/red = \"$RED\"/" \
+    -e "s/yellow = \"#[A-Fa-f0-9]\{6\}\"/yellow = \"$YELLOW\"/" \
+    -e "s/orange = \"#[A-Fa-f0-9]\{6\}\"/orange = \"$ORANGE\"/" \
+    -e "s/green = \"#[A-Fa-f0-9]\{6\}\"/green = \"$GREEN\"/" \
+    -e "s/cyan = \"#[A-Fa-f0-9]\{6\}\"/cyan = \"$CYAN\"/" \
+    -e "s/blue = \"#[A-Fa-f0-9]\{6\}\"/blue = \"$BLUE\"/" \
+    -e "s/magenta = \"#[A-Fa-f0-9]\{6\}\"/magenta = \"$MAGENTA\"/" \
+    -e "s/brown = \"#[A-Fa-f0-9]\{6\}\"/brown = \"$BROWN\"/" \
+    -e "s/bright_red = \"#[A-Fa-f0-9]\{6\}\"/bright_red = \"$RED\"/" \
+    -e "s/bright_yellow = \"#[A-Fa-f0-9]\{6\}\"/bright_yellow = \"$ORANGE\"/" \
+    -e "s/bright_green = \"#[A-Fa-f0-9]\{6\}\"/bright_green = \"$GREEN\"/" \
+    -e "s/bright_cyan = \"#[A-Fa-f0-9]\{6\}\"/bright_cyan = \"$CYAN\"/" \
+    -e "s/bright_blue = \"#[A-Fa-f0-9]\{6\}\"/bright_blue = \"$BLUE\"/" \
+    -e "s/bright_magenta = \"#[A-Fa-f0-9]\{6\}\"/bright_magenta = \"$MAGENTA\"/" \
+    -e "s/accent = \"#[A-Fa-f0-9]\{6\}\"/accent = \"$ACCENT\"/" \
+    -e "s/cursor = \"#[A-Fa-f0-9]\{6\}\"/cursor = \"$CURSOR\"/" \
+    -e "s/foreground = \"#[A-Fa-f0-9]\{6\}\"/foreground = \"$FG\"/" \
+    -e "s/background = \"#[A-Fa-f0-9]\{6\}\"/background = \"$BG\"/" \
+    -e "s/selection = \"#[A-Fa-f0-9]\{6\}\"/selection = \"$SEL_BG\"/" \
+    -e "s/selection_foreground = \"#[A-Fa-f0-9]\{6\}\"/selection_foreground = \"$SEL_FG\"/" \
+    -e "s/selection_background = \"#[A-Fa-f0-9]\{6\}\"/selection_background = \"$SEL_BG\"/" \
     "$REPO_DIR/neovim.lua"
 
 # Update palette section in neovim.lua
+# Use #[A-Fa-f0-9]\{6\} to match exactly 6 hex digits (not zero)
 sed -i \
-    -e "s/background = \"#[A-Fa-f0-9]*\"/background = \"$BG\"/" \
-    -e "s/foreground = \"#[A-Fa-f0-9]*\"/foreground = \"$FG\"/" \
-    -e "s/lighter_background = \"#[A-Fa-f0-9]*\"/lighter_background = \"$LIGHTER_BG\"/" \
-    -e "s/cursor = \"#[A-Fa-f0-9]*\"/cursor = \"$CURSOR\"/" \
-    -e "s/selection_background = \"#[A-Fa-f0-9]*\"/selection_background = \"$SEL_BG\"/" \
-    -e "s/selection_foreground = \"#[A-Fa-f0-9]*\"/selection_foreground = \"$SEL_FG\"/" \
-    -e "s/color0 = \"#[A-Fa-f0-9]*\"/color0 = \"$COLOR0\"/" \
-    -e "s/color1 = \"#[A-Fa-f0-9]*\"/color1 = \"$COLOR1\"/" \
-    -e "s/color2 = \"#[A-Fa-f0-9]*\"/color2 = \"$COLOR2\"/" \
-    -e "s/color3 = \"#[A-Fa-f0-9]*\"/color3 = \"$COLOR3\"/" \
-    -e "s/color4 = \"#[A-Fa-f0-9]*\"/color4 = \"$COLOR4\"/" \
-    -e "s/color5 = \"#[A-Fa-f0-9]*\"/color5 = \"$COLOR5\"/" \
-    -e "s/color6 = \"#[A-Fa-f0-9]*\"/color6 = \"$COLOR6\"/" \
-    -e "s/color7 = \"#[A-Fa-f0-9]*\"/color7 = \"$COLOR7\"/" \
-    -e "s/color8 = \"#[A-Fa-f0-9]*\"/color8 = \"$COLOR8\"/" \
-    -e "s/color9 = \"#[A-Fa-f0-9]*\"/color9 = \"$COLOR9\"/" \
-    -e "s/color10 = \"#[A-Fa-f0-9]*\"/color10 = \"$COLOR10\"/" \
-    -e "s/color11 = \"#[A-Fa-f0-9]*\"/color11 = \"$COLOR11\"/" \
-    -e "s/color12 = \"#[A-Fa-f0-9]*\"/color12 = \"$COLOR12\"/" \
-    -e "s/color13 = \"#[A-Fa-f0-9]*\"/color13 = \"$COLOR13\"/" \
-    -e "s/color14 = \"#[A-Fa-f0-9]*\"/color14 = \"$COLOR14\"/" \
-    -e "s/color15 = \"#[A-Fa-f0-9]*\"/color15 = \"$COLOR15\"/" \
+    -e "s/background = \"#[A-Fa-f0-9]\{6\}\"/background = \"$BG\"/" \
+    -e "s/foreground = \"#[A-Fa-f0-9]\{6\}\"/foreground = \"$FG\"/" \
+    -e "s/lighter_background = \"#[A-Fa-f0-9]\{6\}\"/lighter_background = \"$LIGHTER_BG\"/" \
+    -e "s/cursor = \"#[A-Fa-f0-9]\{6\}\"/cursor = \"$CURSOR\"/" \
+    -e "s/selection_background = \"#[A-Fa-f0-9]\{6\}\"/selection_background = \"$SEL_BG\"/" \
+    -e "s/selection_foreground = \"#[A-Fa-f0-9]\{6\}\"/selection_foreground = \"$SEL_FG\"/" \
+    -e "s/color0 = \"#[A-Fa-f0-9]\{6\}\"/color0 = \"$COLOR0\"/" \
+    -e "s/color1 = \"#[A-Fa-f0-9]\{6\}\"/color1 = \"$COLOR1\"/" \
+    -e "s/color2 = \"#[A-Fa-f0-9]\{6\}\"/color2 = \"$COLOR2\"/" \
+    -e "s/color3 = \"#[A-Fa-f0-9]\{6\}\"/color3 = \"$COLOR3\"/" \
+    -e "s/color4 = \"#[A-Fa-f0-9]\{6\}\"/color4 = \"$COLOR4\"/" \
+    -e "s/color5 = \"#[A-Fa-f0-9]\{6\}\"/color5 = \"$COLOR5\"/" \
+    -e "s/color6 = \"#[A-Fa-f0-9]\{6\}\"/color6 = \"$COLOR6\"/" \
+    -e "s/color7 = \"#[A-Fa-f0-9]\{6\}\"/color7 = \"$COLOR7\"/" \
+    -e "s/color8 = \"#[A-Fa-f0-9]\{6\}\"/color8 = \"$COLOR8\"/" \
+    -e "s/color9 = \"#[A-Fa-f0-9]\{6\}\"/color9 = \"$COLOR9\"/" \
+    -e "s/color10 = \"#[A-Fa-f0-9]\{6\}\"/color10 = \"$COLOR10\"/" \
+    -e "s/color11 = \"#[A-Fa-f0-9]\{6\}\"/color11 = \"$COLOR11\"/" \
+    -e "s/color12 = \"#[A-Fa-f0-9]\{6\}\"/color12 = \"$COLOR12\"/" \
+    -e "s/color13 = \"#[A-Fa-f0-9]\{6\}\"/color13 = \"$COLOR13\"/" \
+    -e "s/color14 = \"#[A-Fa-f0-9]\{6\}\"/color14 = \"$COLOR14\"/" \
+    -e "s/color15 = \"#[A-Fa-f0-9]\{6\}\"/color15 = \"$COLOR15\"/" \
     "$REPO_DIR/neovim.lua"
 
 echo "✅ Updated neovim.lua"
 
 # 4. Generate helix.toml palette
+# Use #[A-Fa-f0-9]\{6\} to match exactly 6 hex digits (not zero)
 sed -i \
-    -e "s/background = \"#[A-Fa-f0-9]*\"/background = \"$BG\"/" \
-    -e "s/foreground = \"#[A-Fa-f0-9]*\"/foreground = \"$FG\"/" \
-    -e "s/lighter_background = \"#[A-Fa-f0-9]*\"/lighter_background = \"$LIGHTER_BG\"/" \
-    -e "s/cursor = \"#[A-Fa-f0-9]*\"/cursor = \"$CURSOR\"/" \
-    -e "s/selection_background = \"#[A-Fa-f0-9]*\"/selection_background = \"$SEL_BG\"/" \
-    -e "s/selection_foreground = \"#[A-Fa-f0-9]*\"/selection_foreground = \"$SEL_FG\"/" \
-    -e "s/color0 = \"#[A-Fa-f0-9]*\"/color0 = \"$COLOR0\"/" \
-    -e "s/color1 = \"#[A-Fa-f0-9]*\"/color1 = \"$COLOR1\"/" \
-    -e "s/color2 = \"#[A-Fa-f0-9]*\"/color2 = \"$COLOR2\"/" \
-    -e "s/color3 = \"#[A-Fa-f0-9]*\"/color3 = \"$COLOR3\"/" \
-    -e "s/color4 = \"#[A-Fa-f0-9]*\"/color4 = \"$COLOR4\"/" \
-    -e "s/color5 = \"#[A-Fa-f0-9]*\"/color5 = \"$COLOR5\"/" \
-    -e "s/color6 = \"#[A-Fa-f0-9]*\"/color6 = \"$COLOR6\"/" \
-    -e "s/color7 = \"#[A-Fa-f0-9]*\"/color7 = \"$COLOR7\"/" \
-    -e "s/color8 = \"#[A-Fa-f0-9]*\"/color8 = \"$COLOR8\"/" \
-    -e "s/color9 = \"#[A-Fa-f0-9]*\"/color9 = \"$COLOR9\"/" \
-    -e "s/color10 = \"#[A-Fa-f0-9]*\"/color10 = \"$COLOR10\"/" \
-    -e "s/color11 = \"#[A-Fa-f0-9]*\"/color11 = \"$COLOR11\"/" \
-    -e "s/color12 = \"#[A-Fa-f0-9]*\"/color12 = \"$COLOR12\"/" \
-    -e "s/color13 = \"#[A-Fa-f0-9]*\"/color13 = \"$COLOR13\"/" \
-    -e "s/color14 = \"#[A-Fa-f0-9]*\"/color14 = \"$COLOR14\"/" \
-    -e "s/color15 = \"#[A-Fa-f0-9]*\"/color15 = \"$COLOR15\"/" \
+    -e "s/background = \"#[A-Fa-f0-9]\{6\}\"/background = \"$BG\"/" \
+    -e "s/foreground = \"#[A-Fa-f0-9]\{6\}\"/foreground = \"$FG\"/" \
+    -e "s/lighter_background = \"#[A-Fa-f0-9]\{6\}\"/lighter_background = \"$LIGHTER_BG\"/" \
+    -e "s/cursor = \"#[A-Fa-f0-9]\{6\}\"/cursor = \"$CURSOR\"/" \
+    -e "s/selection_background = \"#[A-Fa-f0-9]\{6\}\"/selection_background = \"$SEL_BG\"/" \
+    -e "s/selection_foreground = \"#[A-Fa-f0-9]\{6\}\"/selection_foreground = \"$SEL_FG\"/" \
+    -e "s/color0 = \"#[A-Fa-f0-9]\{6\}\"/color0 = \"$COLOR0\"/" \
+    -e "s/color1 = \"#[A-Fa-f0-9]\{6\}\"/color1 = \"$COLOR1\"/" \
+    -e "s/color2 = \"#[A-Fa-f0-9]\{6\}\"/color2 = \"$COLOR2\"/" \
+    -e "s/color3 = \"#[A-Fa-f0-9]\{6\}\"/color3 = \"$COLOR3\"/" \
+    -e "s/color4 = \"#[A-Fa-f0-9]\{6\}\"/color4 = \"$COLOR4\"/" \
+    -e "s/color5 = \"#[A-Fa-f0-9]\{6\}\"/color5 = \"$COLOR5\"/" \
+    -e "s/color6 = \"#[A-Fa-f0-9]\{6\}\"/color6 = \"$COLOR6\"/" \
+    -e "s/color7 = \"#[A-Fa-f0-9]\{6\}\"/color7 = \"$COLOR7\"/" \
+    -e "s/color8 = \"#[A-Fa-f0-9]\{6\}\"/color8 = \"$COLOR8\"/" \
+    -e "s/color9 = \"#[A-Fa-f0-9]\{6\}\"/color9 = \"$COLOR9\"/" \
+    -e "s/color10 = \"#[A-Fa-f0-9]\{6\}\"/color10 = \"$COLOR10\"/" \
+    -e "s/color11 = \"#[A-Fa-f0-9]\{6\}\"/color11 = \"$COLOR11\"/" \
+    -e "s/color12 = \"#[A-Fa-f0-9]\{6\}\"/color12 = \"$COLOR12\"/" \
+    -e "s/color13 = \"#[A-Fa-f0-9]\{6\}\"/color13 = \"$COLOR13\"/" \
+    -e "s/color14 = \"#[A-Fa-f0-9]\{6\}\"/color14 = \"$COLOR14\"/" \
+    -e "s/color15 = \"#[A-Fa-f0-9]\{6\}\"/color15 = \"$COLOR15\"/" \
     "$REPO_DIR/helix.toml"
 
 echo "✅ Updated helix.toml"
 
 # 5. Generate obsidian.css
+# Use #[A-Fa-f0-9]\{6\} to match exactly 6 hex digits (not zero)
 sed -i \
-    -e "s/--background-primary: #[A-Fa-f0-9]*;/--background-primary: $BG;/" \
-    -e "s/--text-normal: #[A-Fa-f0-9]*;/--text-normal: $FG;/" \
-    -e "s/--text-selection: #[A-Fa-f0-9]*;/--text-selection: $SEL_BG;/" \
-    -e "s/--text-link: #[A-Fa-f0-9]*;/--text-link: $GREEN;/" \
-    -e "s/--text-accent: #[A-Fa-f0-9]*;/--text-accent: $GREEN;/" \
-    -e "s/--interactive-accent: #[A-Fa-f0-9]*;/--interactive-accent: $GREEN;/" \
+    -e "s/--background-primary: #[A-Fa-f0-9]\{6\};/--background-primary: $BG;/" \
+    -e "s/--text-normal: #[A-Fa-f0-9]\{6\};/--text-normal: $FG;/" \
+    -e "s/--text-selection: #[A-Fa-f0-9]\{6\};/--text-selection: $SEL_BG;/" \
+    -e "s/--text-selection-foreground: #[A-Fa-f0-9]\{6\};/--text-selection-foreground: $SEL_FG;/" \
+    -e "s/--text-link: #[A-Fa-f0-9]\{6\};/--text-link: $GREEN;/" \
+    -e "s/--text-accent: #[A-Fa-f0-9]\{6\};/--text-accent: $GREEN;/" \
+    -e "s/--interactive-accent: #[A-Fa-f0-9]\{6\};/--interactive-accent: $GREEN;/" \
     "$REPO_DIR/obsidian.css"
 
 echo "✅ Updated obsidian.css"
 
 # 6. Generate hyprland-preview-share-picker.css
+# Use #[A-Fa-f0-9]\{6\} to match exactly 6 hex digits (not zero)
 sed -i \
-    -e "s/@define-color foreground #[A-Fa-f0-9]*;/@define-color foreground $FG;/" \
-    -e "s/@define-color background #[A-Fa-f0-9]*;/@define-color background $BG;/" \
-    -e "s/@define-color accent #[A-Fa-f0-9]*;/@define-color accent $GREEN;/" \
-    -e "s/@define-color selected_tab #[A-Fa-f0-9]*;/@define-color selected_tab $SEL_BG;/" \
-    -e "s/@define-color text #[A-Fa-f0-9]*;/@define-color text $FG;/" \
+    -e "s/@define-color foreground #[A-Fa-f0-9]\{6\};/@define-color foreground $FG;/" \
+    -e "s/@define-color background #[A-Fa-f0-9]\{6\};/@define-color background $BG;/" \
+    -e "s/@define-color accent #[A-Fa-f0-9]\{6\};/@define-color accent $GREEN;/" \
+    -e "s/@define-color selected_tab #[A-Fa-f0-9]\{6\};/@define-color selected_tab $SEL_BG;/" \
+    -e "s/@define-color text #[A-Fa-f0-9]\{6\};/@define-color text $FG;/" \
     "$REPO_DIR/hyprland-preview-share-picker.css"
 
 echo "✅ Updated hyprland-preview-share-picker.css"
 
 # 7. Process terminal template files (copy and substitute, don't modify originals)
-template_files=(kitty.conf.tpl ghostty.conf.tpl foot.ini.tpl alacritty.toml.tpl)
+template_files=(kitty.conf.tpl ghostty.conf.tpl foot.ini.tpl alacritty.toml.tpl cliamp.toml.tpl)
 
 for tpl in "${template_files[@]}"; do
     tpl_path="$REPO_DIR/$tpl"
@@ -313,29 +321,52 @@ done
 
 echo "✅ Generated terminal config files from templates"
 
-# 8. Validate all files have consistent selection color
+# 8. Validate all files have consistent selection colors (both foreground and background)
 echo ""
 echo "🔍 Validating selection color consistency..."
 SEL_BG_NO_HASH="${SEL_BG#\#}"
+SEL_FG_NO_HASH="${SEL_FG#\#}"
 FAILED=0
 
+# Check that selection_background appears in each file
+# Note: hyprland-preview-share-picker.css uses selected_tab (for tabs) not text selection, so skip
 for file in \
     "$REPO_DIR/colors.toml" \
     "$REPO_DIR/colors.css" \
     "$REPO_DIR/neovim.lua" \
     "$REPO_DIR/helix.toml" \
     "$REPO_DIR/obsidian.css" \
-    "$REPO_DIR/hyprland-preview-share-picker.css" \
     "$REPO_DIR/shell.toml" \
     "$REPO_DIR/kitty.conf" \
     "$REPO_DIR/ghostty.conf" \
     "$REPO_DIR/foot.ini" \
-    "$REPO_DIR/alacritty.toml"
+    "$REPO_DIR/alacritty.toml" \
+    "$REPO_DIR/cliamp.toml"
 do
     if grep -q "$SEL_BG_NO_HASH" "$file" 2>/dev/null; then
-        echo "  ✅ $file"
+        echo "  ✅ $file (selection_background)"
     else
-        echo "  ❌ $file - missing $SEL_BG"
+        echo "  ❌ $file - missing selection_background $SEL_BG"
+        FAILED=1
+    fi
+done
+
+# Check that selection_foreground appears in files that should have it
+for file in \
+    "$REPO_DIR/colors.toml" \
+    "$REPO_DIR/colors.css" \
+    "$REPO_DIR/neovim.lua" \
+    "$REPO_DIR/helix.toml" \
+    "$REPO_DIR/kitty.conf" \
+    "$REPO_DIR/ghostty.conf" \
+    "$REPO_DIR/foot.ini" \
+    "$REPO_DIR/alacritty.toml" \
+    "$REPO_DIR/cliamp.toml"
+do
+    if grep -q "$SEL_FG_NO_HASH" "$file" 2>/dev/null; then
+        echo "  ✅ $file (selection_foreground)"
+    else
+        echo "  ❌ $file - missing selection_foreground $SEL_FG"
         FAILED=1
     fi
 done
@@ -343,7 +374,8 @@ done
 if [ $FAILED -eq 0 ]; then
     echo ""
     echo "🎉 Build successful! All files synced to colors.toml palette."
-    echo "   Selection color: $SEL_BG (Reze Lavender White)"
+    echo "   Selection background: $SEL_BG (Reze Lavender White)"
+    echo "   Selection foreground: $SEL_FG (Reze Night Void)"
     echo "   Accent color: $ACCENT (Reze Slate Violet Hair)"
 else
     echo ""
