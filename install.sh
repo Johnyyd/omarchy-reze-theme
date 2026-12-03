@@ -20,6 +20,15 @@ vscode_settings=(
 
 command -v omarchy >/dev/null || { echo "omarchy is required" >&2; exit 1; }
 
+# Verify Omarchy version >= 4.0 (Quattro)
+omarchy_version=$(omarchy version 2>/dev/null | grep -oE '[0-9]+\.[0-9]+' | head -1)
+if [[ -n "$omarchy_version" ]]; then
+  major_version=$(echo "$omarchy_version" | cut -d. -f1)
+  if [[ "$major_version" -lt 4 ]]; then
+    echo "⚠️  Warning: Omarchy 4.0+ (Quattro) required, found $omarchy_version. Theme may not work correctly." >&2
+  fi
+fi
+
 mkdir -p "$backup_dir" "$(dirname -- "$theme_dir")"
 
 previous_theme=""
@@ -57,7 +66,30 @@ for tpl in "${template_files[@]}"; do
 done
 
 mkdir -p "$theme_dir" "$template_dir"
-cp -a "$repo_dir/." "$theme_dir/"
+
+# Copy only theme configuration files that Omarchy allows for repo-installed themes:
+# - CSS/JSON theme files, wallpapers, icons, preview images
+# NOT: Lua configs, terminal configs, vscode.json (Omarchy ignores these in repo themes)
+config_files=(
+  colors.toml colors.css shell.toml obsidian.css
+  hyprland-preview-share-picker.css gtk.css waybar.css waybar.jsonc
+  aether.zed.json vscode-theme.json aether.override.css
+  hyprlock.conf
+  kitty.conf.tpl alacritty.toml.tpl ghostty.conf.tpl foot.ini.tpl cliamp.toml.tpl
+  btop.theme cava_theme fastfetch.jsonc
+  mako.ini swayosd.css walker.css warp.yaml
+  chromium.theme icons.theme keyboard.rgb
+  preview.png preview-unlock.png unlock.png
+  vencord.theme.css
+  fastfetch-logo.png
+  backgrounds/
+)
+
+for f in "${config_files[@]}"; do
+  if [[ -e "$repo_dir/$f" ]]; then
+    cp -a "$repo_dir/$f" "$theme_dir/"
+  fi
+done
 
 for tpl in "${template_files[@]}"; do
   if [[ -f "$repo_dir/$tpl" ]]; then

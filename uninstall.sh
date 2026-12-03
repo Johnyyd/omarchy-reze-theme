@@ -44,7 +44,18 @@ done
 
 previous_theme=$(<"$backup_dir/previous-theme")
 if [[ -n $previous_theme ]]; then
-  omarchy theme set "$previous_theme"
+  # Verify the previous theme still exists before setting it
+  if omarchy theme list 2>/dev/null | grep -q "^$previous_theme$"; then
+    omarchy theme set "$previous_theme"
+  else
+    echo "⚠️  Previous theme '$previous_theme' no longer exists. Falling back to default." >&2
+    rm -rf -- "$runtime_theme_dir"
+    if [[ -d $backup_dir/runtime-theme ]]; then
+      mkdir -p "$(dirname -- "$runtime_theme_dir")"
+      cp -a "$backup_dir/runtime-theme" "$runtime_theme_dir"
+    fi
+    rm -f -- "$current_theme_file"
+  fi
 else
   rm -rf -- "$runtime_theme_dir"
   if [[ -d $backup_dir/runtime-theme ]]; then
@@ -68,6 +79,18 @@ fi
 previous_background=$(<"$backup_dir/previous-background")
 if [[ -f $previous_background ]]; then
   omarchy theme bg set "$previous_background"
+fi
+
+# Restart Hyprland and terminal to apply restored config
+omarchy-restart-hyprctl 2>/dev/null || true
+omarchy-restart-terminal 2>/dev/null || true
+
+# Clean up cliamp theme
+if [[ -f "$HOME/.config/cliamp/themes/reze.toml" ]]; then
+  rm -f -- "$HOME/.config/cliamp/themes/reze.toml"
+fi
+if [[ -f "$HOME/.config/cliamp/config.toml" ]] && grep -q "reze" "$HOME/.config/cliamp/config.toml" 2>/dev/null; then
+  rm -f -- "$HOME/.config/cliamp/config.toml"
 fi
 
 rm -f -- "$latest_file"

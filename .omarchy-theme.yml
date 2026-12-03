@@ -1,3 +1,25 @@
+name: "reze"
+version: "1.0.0"
+description: "Reze theme for Omarchy - Chainsaw Man Bomb Devil aesthetic with slate violet, lavender white, and explosive accents"
+author: "Johnyyd"
+category: "productivity"
 gallery: true
-category: productivity
-
+wallpapers:
+  - "backgrounds/reze-1.jpg"
+  - "backgrounds/reze-2.jpg"
+  - "backgrounds/reze-3.jpg"
+  - "backgrounds/reze-4.jpg"
+  - "backgrounds/reze-5.jpg"
+  - "backgrounds/reze-6.jpg"
+  - "backgrounds/reze-7.jpg"
+  - "backgrounds/reze-8.jpg"
+  - "backgrounds/reze-9.jpg"
+  - "backgrounds/reze-10.jpg"
+  - "backgrounds/reze-11.jpg"
+  - "backgrounds/reze-12.jpg"
+live_wallpapers:
+  - "backgrounds/reze-chainsaw-man-1-moewalls-com.mp4"
+  - "backgrounds/reze-chainsaw-man-moewalls-com.mp4"
+  - "backgrounds/reze-bomb-devil-chainsaw-man-moewalls-com.mp4"
+  - "backgrounds/reze-rainy-night-chainsaw-man-moewalls-com.mp4"
+  - "backgrounds/reze-sunset-serenity-chainsaw-man-moewalls-com.mp4"

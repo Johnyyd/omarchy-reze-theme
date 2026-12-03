@@ -10,6 +10,7 @@
 
   /* Selection colors */
   --text-selection: #EFECF4;
+  --text-selection-foreground: #26173E;
   --text-highlight-bg: rgba(148, 186, 129, 0.35);
 
   /* Border color */

@@ -14,6 +14,12 @@
 build/
 dist/
 
+# Generated terminal configs (built from .tpl templates via ./build.sh)
+kitty.conf
+alacritty.toml
+ghostty.conf
+foot.ini
+
 # OS files
 .DS_Store
 Thumbs.db

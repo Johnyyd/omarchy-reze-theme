@@ -66,6 +66,8 @@
         "editor.active_wrap_guide": "#46416A80",
         "editor.document_highlight.read_background": "#94BA8120",
         "editor.document_highlight.write_background": "#94BA8130",
+        "editor.selectionBackground": "#EFECF460",
+        "editor.selectionForeground": "#26173E",
         "terminal.background": "#26173E",
         "terminal.foreground": null,
         "terminal.bright_foreground": null,
@@ -140,7 +142,7 @@
         "players": [
           {
             "cursor": "#94BA81",
-            "selection": "#94BA8140",
+            "selection": "#EFECF440",
             "background": null
           }
         ],

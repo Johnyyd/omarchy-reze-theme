@@ -26,7 +26,7 @@ foreground = "#26173E"
 background = "#EFECF4"
 
 [colors.selection]
-text = "#EFECF4"
+text = "#26173E"
 background = "#EFECF4"
 
 [colors.normal]

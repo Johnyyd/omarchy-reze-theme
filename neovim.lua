@@ -38,7 +38,7 @@ return {
         foreground = "#EFECF4",
         background = "#26173E",
         selection = "#EFECF4",
-        selection_foreground = "#EFECF4",
+        selection_foreground = "#26173E",
         selection_background = "#EFECF4",
       },
     },
