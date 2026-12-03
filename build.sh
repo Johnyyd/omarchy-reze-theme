@@ -39,6 +39,10 @@ CYAN="$(get_color 'cyan')"
 ORANGE="$(get_color 'orange')"
 BROWN="$(get_color 'brown')"
 DARK_FG="$(get_color 'dark_fg')"
+BRIGHT_FG="$(get_color 'bright_fg')"
+BRIGHT_YELLOW="$(get_color 'bright_yellow')"
+BRIGHT_BLUE="$(get_color 'bright_blue')"
+BRIGHT_CYAN="$(get_color 'bright_cyan')"
 
 # ANSI colors
 COLOR0="$(get_color 'color0')"
@@ -161,10 +165,10 @@ sed -i \
     -e "s/magenta = \"#[A-Fa-f0-9]\{6\}\"/magenta = \"$MAGENTA\"/" \
     -e "s/brown = \"#[A-Fa-f0-9]\{6\}\"/brown = \"$BROWN\"/" \
     -e "s/bright_red = \"#[A-Fa-f0-9]\{6\}\"/bright_red = \"$RED\"/" \
-    -e "s/bright_yellow = \"#[A-Fa-f0-9]\{6\}\"/bright_yellow = \"$ORANGE\"/" \
+    -e "s/bright_yellow = \"#[A-Fa-f0-9]\{6\}\"/bright_yellow = \"$BRIGHT_YELLOW\"/" \
     -e "s/bright_green = \"#[A-Fa-f0-9]\{6\}\"/bright_green = \"$GREEN\"/" \
-    -e "s/bright_cyan = \"#[A-Fa-f0-9]\{6\}\"/bright_cyan = \"$CYAN\"/" \
-    -e "s/bright_blue = \"#[A-Fa-f0-9]\{6\}\"/bright_blue = \"$BLUE\"/" \
+    -e "s/bright_cyan = \"#[A-Fa-f0-9]\{6\}\"/bright_cyan = \"$BRIGHT_CYAN\"/" \
+    -e "s/bright_blue = \"#[A-Fa-f0-9]\{6\}\"/bright_blue = \"$BRIGHT_BLUE\"/" \
     -e "s/bright_magenta = \"#[A-Fa-f0-9]\{6\}\"/bright_magenta = \"$MAGENTA\"/" \
     -e "s/accent = \"#[A-Fa-f0-9]\{6\}\"/accent = \"$ACCENT\"/" \
     -e "s/cursor = \"#[A-Fa-f0-9]\{6\}\"/cursor = \"$CURSOR\"/" \
@@ -281,13 +285,13 @@ for tpl in "${template_files[@]}"; do
             -e "s/{{ selection_background }}/$SEL_BG/g" \
             -e "s/{{ selection_foreground }}/$SEL_FG/g" \
             -e "s/{{ muted }}/$MUTED/g" \
-            -e "s/{{ bright_foreground }}/$FG/g" \
+            -e "s/{{ bright_foreground }}/$BRIGHT_FG/g" \
             -e "s/{{ bright_red }}/$RED/g" \
             -e "s/{{ bright_green }}/$GREEN/g" \
-            -e "s/{{ bright_yellow }}/$COLOR11/g" \
-            -e "s/{{ bright_blue }}/$BLUE/g" \
-            -e "s/{{ bright_magenta }}/$COLOR13/g" \
-            -e "s/{{ bright_cyan }}/$COLOR14/g" \
+            -e "s/{{ bright_yellow }}/$BRIGHT_YELLOW/g" \
+            -e "s/{{ bright_blue }}/$BRIGHT_BLUE/g" \
+            -e "s/{{ bright_magenta }}/$MAGENTA/g" \
+            -e "s/{{ bright_cyan }}/$BRIGHT_CYAN/g" \
             -e "s/{{ red }}/$RED/g" \
             -e "s/{{ green }}/$GREEN/g" \
             -e "s/{{ yellow }}/$YELLOW/g" \

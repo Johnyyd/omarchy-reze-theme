@@ -1,6 +1,6 @@
 /**
 * @name Reze Discord
-* @author @OldJobobo
+* @author @Johnyyd
 * @version 0.4.0
 * @description Standalone Reze theme for Vencord/Discord
 **/
@@ -8,19 +8,19 @@
 :root {
   --color00: #26173E;
   --color01: #FF003C;
-  --color02: #855E8D;
+  --color02: #94BA81;
   --color03: #EAE43E;
-  --color04: #46416A;
+  --color04: #8B84B8;
   --color05: #855E8D;
-  --color06: #F4DCCE;
+  --color06: #94BA81;
   --color07: #EFECF4;
   --color08: #554B67;
   --color09: #FF003C;
-  --color10: #855E8D;
+  --color10: #94BA81;
   --color11: #EAE43E;
-  --color12: #46416A;
+  --color12: #7F8CFF;
   --color13: #855E8D;
-  --color14: #94BA81;
+  --color14: #FE4646;
   --color15: #EFECF4;
 
   --sm-void: #26173E;

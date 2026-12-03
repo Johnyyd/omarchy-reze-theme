@@ -13,7 +13,7 @@
 @define-color red #FF003C;
 @define-color green #94BA81;
 @define-color yellow #EAE43E;
-@define-color blue #46416A;
+@define-color blue #8B84B8;
 @define-color magenta #855E8D;
 @define-color cyan #94BA81;
 @define-color white #EFECF4;
@@ -21,7 +21,7 @@
 @define-color bright_red #FF003C;
 @define-color bright_green #94BA81;
 @define-color bright_yellow #EAE43E;
-@define-color bright_blue #5468FF;
+@define-color bright_blue #7F8CFF;
 @define-color bright_magenta #855E8D;
 @define-color bright_cyan #FE4646;
 @define-color bright_white #EFECF4;
@@ -44,7 +44,7 @@
 @define-color theme_base_color @background;
 @define-color theme_text_color @foreground;
 @define-color theme_selected_bg_color @magenta;
-@define-color theme_selected_fg_color @background;
+@define-color theme_selected_fg_color @foreground;
 @define-color insensitive_bg_color alpha(@background, 0.5);
 @define-color insensitive_fg_color alpha(@foreground, 0.5);
 @define-color insensitive_base_color @background;
@@ -53,11 +53,11 @@
 @define-color theme_unfocused_base_color @background;
 @define-color theme_unfocused_text_color @foreground;
 @define-color theme_unfocused_selected_bg_color @magenta;
-@define-color theme_unfocused_selected_fg_color @background;
+@define-color theme_unfocused_selected_fg_color @foreground;
 
 /* Adwaita Color Overrides */
 @define-color accent_bg_color @magenta;
-@define-color accent_fg_color @background;
+@define-color accent_fg_color @foreground;
 @define-color accent_color @magenta;
 
 @define-color window_bg_color @background;
@@ -78,7 +78,7 @@
 @define-color headerbar_border_color alpha(@foreground, 0.18);
 
 @define-color card_bg_color alpha(@foreground, 0.03);
-@define-card_fg_color @foreground;
+@define-color card_fg_color @foreground;
 @define-color card_shade_color @background;
 
 @define-color thumbnail_bg_color @background;
@@ -147,7 +147,7 @@
 @define-color dropdown_fg_color @foreground;
 @define-color dropdown_hover_bg_color alpha(@magenta, 0.3);
 @define-color dropdown_selected_bg_color @magenta;
-@define-color dropdown_selected_fg_color @background;
+@define-color dropdown_selected_fg_color @foreground;
 
 /* Pathbar/Breadcrumb colors */
 @define-color pathbar_bg_color @background;

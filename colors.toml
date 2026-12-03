@@ -14,25 +14,27 @@ background = "#26173E"
 selection_foreground = "#26173E"
 selection_background = "#EFECF4"
 
-# Normal colors (ANSI 0-7)
+# Normal colors (ANSI 0-7). These must mirror the semantic roles below:
+# Omarchy feeds the raw colorN values to terminals (OSC 4) and to generated
+# configs, so a slot that disagrees with its semantic role becomes invisible.
 color0 = "#26173E"
 color1 = "#FF003C"
-color2 = "#373739"
+color2 = "#94BA81"
 color3 = "#EAE43E"
-color4 = "#46416A"
-color5 = "#F4DCCE"
-color6 = "#F18902"
-color7 = "#00E131"
+color4 = "#8B84B8"
+color5 = "#855E8D"
+color6 = "#94BA81"
+color7 = "#EFECF4"
 
 # Bright colors (ANSI 8-15)
 color8 = "#554B67"
 color9 = "#FF003C"
-color10 = "#373739"
+color10 = "#94BA81"
 color11 = "#EAE43E"
-color12 = "#46416A"
+color12 = "#7F8CFF"
 color13 = "#855E8D"
-color14 = "#fe4646"
-color15 = "#5468ff"
+color14 = "#FE4646"
+color15 = "#EFECF4"
 
 
 # Omarchy 4 semantic palette roles. Keep these aligned with color0-color15.
@@ -50,7 +52,7 @@ bright_fg = "#EFECF4"
 red = "#FF003C"
 green = "#94BA81"
 yellow = "#EAE43E"
-blue = "#46416A"
+blue = "#8B84B8"
 magenta = "#855E8D"
 cyan = "#94BA81"
 orange = "#f18902"
@@ -60,7 +62,7 @@ darker_bg = "#26173E"
 bright_red = "#FF003C"
 bright_green = "#94BA81"
 bright_yellow = "#EAE43E"
-bright_blue = "#5468ff"
+bright_blue = "#7F8CFF"
 bright_magenta = "#855E8D"
 bright_cyan = "#fe4646"
 

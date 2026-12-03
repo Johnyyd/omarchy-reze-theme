@@ -1,6 +1,7 @@
 /* Reze Theme for Obsidian (Chainsaw Man - Reze Arc) */
 
-.theme-dark, .theme-light {
+/* Reze is a dark-only theme: do not force the dark palette into light mode. */
+.theme-dark {
   /* Core background & surface */
   --background-primary: #26173E;
   --background-primary-alt: #211735;

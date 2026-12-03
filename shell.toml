@@ -5,13 +5,18 @@
 background       = "#26173E"
 background-alpha = 0.85
 text             = "#EFECF4"
-placeholder      = "#554B67"
+placeholder      = "#9488AE"
 scale-with-font  = true
 border           = "#46416A"
 border-active    = "hyprland.active-border"
 
 border-alpha     = 0.88
-active-border-foreground = "rgb(46416A) rgb(855E8D) 45deg"
+
+# Shared Hyprland-derived border tokens used by the bar, lock screen, menus,
+# and popups. Without this section Omarchy falls back to a solid accent color.
+[hyprland]
+active-border            = "rgb(8B84B8) rgb(855E8D) 45deg"
+active-border-foreground = "rgb(8B84B8) rgb(855E8D) 45deg"
 
 [controls]
 normal-color        = "#554B67"
@@ -146,7 +151,7 @@ accent           = "#46416A"
 background       = "#26173E"
 background-alpha = 0.20
 text             = "#EFECF4"
-placeholder      = "#554B67"
+placeholder      = "#9488AE"
 text-error       = "#FF003C"
 border           = "#46416A"
 border-active    = "hyprland.active-border"
