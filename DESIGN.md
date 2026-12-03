@@ -59,7 +59,7 @@ The core theme is built from the Reze Bomb Devil character roles:
 | `#EFECF4` | Lavender White | Primary Foreground | Main editor & shell text, selection background |
 | `#F4DCCE` | Peach Cream | Soft Foreground / Skin | String literals, soft text, skin tone highlights |
 | `#94BA81` | Sage Green | Cursor / Eye Emerald | Cursors, selection foreground, variables, success |
-| `#554B67` | Elevated Purple | Lighter Void / Comments | Code comments, disabled states, dim labels |
+| `#554B67` | Elevated Purple | Lighter Void / Structure | Elevated surfaces, fills, borders (not body text; 2.0:1) |
 | `#FF003C` | Bomb Crimson | Errors / Keywords | Keywords, control flow, critical alerts, errors |
 | `#EAE43E` | Spark Yellow | Functions / Warnings | Function declarations, search matches, warnings |
 | `#F18902` | Fuse Amber | Constants / Numbers | Numeric constants, operators, warm badges |
@@ -67,6 +67,9 @@ The core theme is built from the Reze Bomb Devil character roles:
 | `#FE4646` | Blast Coral | Heat Flare | High-intensity bright accents |
 | `#8B84B8` | Slate Lilac | Readable ANSI Blue | Labels, tags, `string.special`, ANSI blue (4.8:1 on Night Void) |
 | `#7F8CFF` | Electric Periwinkle | High-Voltage Spark | ANSI bright blue, active link decoration (5.6:1) |
+| `#9488AE` | Muted Lilac | Readable Low-Emphasis Text | Comments, dim labels, muted text (5.0:1 on Night Void) |
+| `#7FC8C0` | Reze Cyan | ANSI Cyan | ANSI cyan slot `color6` (8.6:1) |
+| `#9ADBD1` | Bright Cyan | ANSI Bright Cyan | ANSI bright cyan slot `color14` (10.5:1) |
 
 ---
 
@@ -76,14 +79,14 @@ These 10 complementary tones enrich the theme by drawing upon Reze's gentle caf√
 
 | Hex | Token | Name | Role & Application | Contrast vs `#26173E` |
 |---|---|---|---|---|
-| `#74A775` | `--sage-green` | Natural Sage | Calm string literals, florist leaves, subtle success states | **5.4:1** (WCAG AA) |
-| `#DFE4DE` | `--alabaster-grey` | Alabaster Grey | Softer alternative foreground, blockquotes, secondary text | **11.8:1** (WCAG AAA) |
-| `#D2D377` | `--golden-sand` | Golden Sand | Numeric literals, regex tokens, gentle warning highlights | **7.3:1** (WCAG AAA) |
-| `#978977` | `--dusty-taupe` | Dusty Taupe | Subtle delimiters, markdown punctuation, soft annotations | **4.5:1** (WCAG AA) |
+| `#74A775` | `--sage-green` | Natural Sage | Calm string literals, florist leaves, subtle success states | **5.91:1** (WCAG AA) |
+| `#DFE4DE` | `--alabaster-grey` | Alabaster Grey | Softer alternative foreground, blockquotes, secondary text | **12.78:1** (WCAG AAA) |
+| `#D2D377` | `--golden-sand` | Golden Sand | Numeric literals, regex tokens, gentle warning highlights | **10.45:1** (WCAG AAA) |
+| `#978977` | `--dusty-taupe` | Dusty Taupe | Subtle delimiters, markdown punctuation, soft annotations | **4.83:1** (WCAG AA) |
 | `#2B232B` | `--shadow-grey` | Shadow Grey | Elevated cards, peek views, cursorline background, popovers | Dark Base (15% L) |
 | `#494655` | `--charcoal` | Slate Charcoal | Inactive tab borders, subtle gutters, inactive selections | Structural Dark |
-| `#725641` | `--coffee-bean` | Coffee Bean | Reze cafe coffee, parameters, brown terminal role | **3.8:1** (Accents) |
-| `#D8CEBF` | `--bone` | Bone Parchment | Type parameters, interface headings, markdown subheadings | **9.8:1** (WCAG AAA) |
+| `#725641` | `--coffee-bean` | Coffee Bean | Reze cafe coffee, parameters, brown terminal role | **2.45:1** (Accents only; not body text) |
+| `#D8CEBF` | `--bone` | Bone Parchment | Type parameters, interface headings, markdown subheadings | **10.59:1** (WCAG AAA) |
 | `#454640` | `--charcoal-brown` | Charcoal Olive | Diff deletion background tints, muted terminal gutters | Structural Dark |
 | `#305144` | `--pine-teal` | Pine Teal | Diff addition background tints, code tags, forest accents | Deep Accent |
 
@@ -102,11 +105,11 @@ These 10 complementary tones enrich the theme by drawing upon Reze's gentle caf√
 
 ## Contrast & Accessibility
 
-- Contrast ratio between primary text (`#EFECF4`) and background (`#26173E`) is **14.2:1** (exceeding WCAG AAA standards for all text sizes).
-- Contrast ratio between alabaster text (`#DFE4DE`) and background (`#26173E`) is **11.8:1** (WCAG AAA compliant).
-- Contrast ratio between peach text (`#F4DCCE`) and background (`#26173E`) is **12.5:1** (WCAG AAA compliant).
-- Contrast ratio between bone text (`#D8CEBF`) and background (`#26173E`) is **9.8:1** (WCAG AAA compliant).
-- Contrast ratio between golden sand (`#D2D377`) and background (`#26173E`) is **7.3:1** (WCAG AAA compliant).
-- Contrast ratio between natural sage (`#74A775`) and background (`#26173E`) is **5.4:1** (WCAG AA compliant).
-- Selection fill (`#EFECF4`) with dark text (`#26173E`) provides a **14.2:1** contrast ratio.
-- `#554B67` (**2.0:1**) and `#6C6280` (**2.9:1**) are low-emphasis decorations only, not body text. Dim launcher text uses foreground at 55% opacity (**5.1:1**).
+- Contrast ratio between primary text (`#EFECF4`) and background (`#26173E`) is **14.1:1** (exceeding WCAG AAA standards for all text sizes).
+- Contrast ratio between alabaster text (`#DFE4DE`) and background (`#26173E`) is **12.78:1** (WCAG AAA compliant).
+- Contrast ratio between peach text (`#F4DCCE`) and background (`#26173E`) is **12.53:1** (WCAG AAA compliant).
+- Contrast ratio between bone text (`#D8CEBF`) and background (`#26173E`) is **10.59:1** (WCAG AAA compliant).
+- Contrast ratio between golden sand (`#D2D377`) and background (`#26173E`) is **10.45:1** (WCAG AAA compliant).
+- Contrast ratio between natural sage (`#74A775`) and background (`#26173E`) is **5.91:1** (WCAG AA compliant).
+- Selection fill (`#EFECF4`) with dark text (`#26173E`) provides a **14.1:1** contrast ratio.
+- `#554B67` (**2.0:1**) is for fills/borders only, not text. Low-emphasis text uses `#9488AE` (**5.0:1**) or `#8B84B8` (**4.8:1**). Dim launcher text uses foreground at 55% opacity (**5.1:1**).

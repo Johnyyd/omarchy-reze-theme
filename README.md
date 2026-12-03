@@ -16,7 +16,7 @@ For a complete install with automatic backups, Lua configs, VS Code theme extens
 ```
 
 - Installs Reze as a user-owned Omarchy theme, including `hyprland.lua`, `gum_env.lua`, `neovim.lua`, and `helix.toml`.
-- Configures Kitty, Alacritty, Ghostty, Foot, and Warp with clean transparent backgrounds (`background_opacity 0.80`).
+- Configures Kitty, Alacritty, Ghostty, and Foot with transparent backgrounds (`0.80`); ships Warp colors in `warp.yaml` without changing Warp opacity.
 - Configures Hyprland with chromatic border gradients (`#8B84B8` -> `#855E8D` -> `#94BA81`) and transparency rules for VS Code, Cursor, and VSCodium.
 - Automatically generates and synchronizes the rich Reze color theme extension for VS Code / Cursor.
 - Backs up the previous theme, wallpaper, Waybar, Cliamp, and editor settings. `./uninstall.sh` restores all of them.
@@ -36,14 +36,14 @@ omarchy-theme-install https://github.com/Johnyyd/omarchy-reze-theme
 ```
 
 Omarchy treats repository-installed themes as untrusted and will not stage their Lua
-files or `vscode.json`. Option 2 still gets the correct palette, shell, and generated
-terminal/Helix configs, but not the custom `hyprland.lua` transparency rules or the
-Waybar/Cliamp changes. Use Option 1 if you want those.
+files. Option 2 still gets the correct palette, shell, generated `vscode-theme.json`,
+and terminal/Helix configs, but not the custom `hyprland.lua` transparency rules or
+the Waybar/Cliamp changes. Use Option 1 if you want those.
 
 ## What's Included
 
 - **Hyprland Window Rules**: Window transparency rules (`0.80` active, `0.75` inactive) for VS Code, Cursor, VSCodium, Antigravity IDE, GitHub Desktop, Obsidian, Zed, Discord, Slack, Telegram, Spotify, and Nautilus.
-- **Terminals**: Clean transparent background configurations (`0.80` opacity, blur disabled) for Kitty, Alacritty, Ghostty, Foot, and Warp.
+- **Terminals**: Clean transparent background configurations (`0.80` opacity, blur disabled) for Kitty, Alacritty, Ghostty, and Foot; Warp colors in `warp.yaml` (opacity unchanged).
 - **TUIs & Monitors**: Native transparent terminal backgrounds for `btop` (`main_bg=""`), `helix` (`ui.background={}`), and `neovim`. Custom meter gradients and audio waveforms in `btop` and `cava`.
 - **VS Code / Cursor / VSCodium**: Full multi-color syntax highlighting (`vscode-theme.json`) covering TextMate scopes and semantic tokens:
   - **Keywords & Control Flow**: `#FF003C` (Bomb Devil Crimson) & `#FE4646` (Blast Coral)
@@ -53,7 +53,7 @@ Waybar/Cliamp changes. Use Option 1 if you want those.
   - **Numbers & Regex**: `#D2D377` (Golden Sand)
   - **Parameters & Headings**: `#D8CEBF` (Bone Parchment)
   - **Constants & Operators**: `#F18902` (Combustion Fuse Amber) & `#FE4646` (Blast Coral)
-  - **Comments & Documentation**: `#6C6280` & `#855E8D` (Muted Slate Purple)
+  - **Comments & Documentation**: `#9488AE` (Muted Lilac, 5.0:1)
 - **Obsidian**: Complete dark Reze theme (`obsidian.css`) with H1–H6 semantic gradients, natural sage code blocks, golden sand numbers, pine teal tags, and warm alabaster quotes.
 - **Zed Editor**: Native Reze color scheme (`aether.zed.json`) with tuned dark surfaces, tabs, active lines, and syntax scopes.
 - **Neovim & Helix**: Integrated configurations for Neovim (`aether.nvim` v3 with LazyVim) and Helix (`helix.toml`).

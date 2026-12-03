@@ -1,4 +1,5 @@
 #!/bin/bash
+set -Eeuo pipefail
 
 # 1. PATH RESOLUTION: Get the absolute path of the directory containing this script
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
@@ -21,7 +22,7 @@ if [[ "${1:-}" == "-y" || "${1:-}" == "--default" || ! -t 0 ]]; then
     LOGO_PATH="$DEFAULT_LOGO"
     echo "[-] Auto-selecting default logo: $LOGO_PATH"
 else
-    read -p "Enter the absolute path to the logo image (leave blank to use default): " USER_INPUT
+    read -r -p "Enter the absolute path to the logo image (leave blank to use default): " USER_INPUT || true
     if [[ -z "$USER_INPUT" ]]; then
         LOGO_PATH="$DEFAULT_LOGO"
         echo "[-] Using default logo: $LOGO_PATH"
@@ -42,12 +43,15 @@ fi
 mkdir -p "$CONFIG_DIR"
 if [[ -f "$CONFIG_FILE" ]]; then
     BACKUP_FILE="$CONFIG_DIR/config.jsonc.bak_$(date +%Y%m%d_%H%M%S)"
-    mv "$CONFIG_FILE" "$BACKUP_FILE"
+    # Copy, don't move: keep the original until the new config is written.
+    cp -a "$CONFIG_FILE" "$BACKUP_FILE"
     echo "[+] Backed up your previous configuration to: $BACKUP_FILE"
 fi
 
 # 5. GENERATE NEW CONFIGURATION
-cat << EOF > "$CONFIG_FILE"
+# Write to a temp file and rename so a failed write never leaves a truncated
+# config in place.
+cat << EOF > "$CONFIG_FILE.tmp"
 {
   "\$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
   "logo": {
@@ -94,6 +98,8 @@ cat << EOF > "$CONFIG_FILE"
   ]
 }
 EOF
+
+mv "$CONFIG_FILE.tmp" "$CONFIG_FILE"
 
 echo "[+] DONE! Fastfetch configuration created at $CONFIG_FILE"
 echo "    Run the 'fastfetch' command to see the result."
