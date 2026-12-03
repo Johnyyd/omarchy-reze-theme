@@ -1,11 +1,10 @@
-local active_border_color = { colors = { "rgba(46416Aff)", "rgba(855E8Dee)", "rgba(94BA81cc)" }, angle = 45 }
+local active_border_color = { colors = { "rgba(8B84B8ff)", "rgba(855E8Dee)", "rgba(94BA81cc)" }, angle = 45 }
 local inactive_border_color = "rgba(3E363399)"
 
+-- Colour and corner rounding belong to the theme. Gaps and border size stay
+-- under the user's Hyprland configuration.
 hl.config({
   general = {
-    border_size = 2,
-    gaps_in = 8,
-    gaps_out = 14,
     col = {
       active_border = active_border_color,
       inactive_border = inactive_border_color,
@@ -24,7 +23,9 @@ hl.config({
   },
 })
 
--- Transparent background (opacity 80% active, 75% inactive) for GUI apps & IDEs
+-- Transparent background (80% active, 75% inactive) for GUI apps & IDEs.
+-- o.transparent_window tags these windows so Omarchy's Appearance > Windows >
+-- Window Opacity toggle can still make them opaque or glassy.
 local transparent_apps = {
   "code", "Code", "code-url-handler", "cursor", "VSCodium", "codium",
   "antigravity-ide", "antigravity-ide-url-handler",
@@ -39,6 +40,5 @@ local transparent_apps = {
 }
 
 for _, app in ipairs(transparent_apps) do
-  o.window("^" .. app .. "$", { tag = "-default-opacity", opacity = "0.80 0.75" })
-  o.window({ class = "^" .. app .. "$" }, { tag = "-default-opacity", opacity = "0.80 0.75" })
+  o.transparent_window("^" .. app .. "$", "0.80 0.75")
 end
