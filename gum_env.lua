@@ -4,6 +4,11 @@ hl.env("BACKGROUND", "#26173E")
 hl.env("BORDER_FOREGROUND", "#94BA81")
 hl.env("BORDER_BACKGROUND", "#26173E")
 
+-- Color reference (sync with colors.toml)
+-- accent = #94BA81 (Sage Green Eyes)
+-- muted = #554B67 (Lilac Mist)
+-- cursor = #94BA81
+
 -- Gum Confirm Style Variables
 hl.env("GUM_CONFIRM_PROMPT_FOREGROUND", "#94BA81")
 hl.env("GUM_CONFIRM_PROMPT_BACKGROUND", "#26173E")
