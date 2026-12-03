@@ -44,10 +44,10 @@ done
 
 previous_theme=$(<"$backup_dir/previous-theme")
 if [[ -n $previous_theme ]]; then
-  # Verify the previous theme still exists before setting it
-  if omarchy theme list 2>/dev/null | grep -q "^$previous_theme$"; then
-    omarchy theme set "$previous_theme"
-  else
+  # theme.name stores a slug while `omarchy theme list` prints display names.
+  # `omarchy theme set` normalizes both, so let it decide whether the theme
+  # still exists instead of grepping the display-name list.
+  if ! omarchy theme set "$previous_theme" 2>/dev/null; then
     echo "⚠️  Previous theme '$previous_theme' no longer exists. Falling back to default." >&2
     rm -rf -- "$runtime_theme_dir"
     if [[ -d $backup_dir/runtime-theme ]]; then
@@ -76,22 +76,40 @@ if [[ -f $backup_dir/vscode-settings.manifest ]]; then
   done < "$backup_dir/vscode-settings.manifest"
 fi
 
+# Restore files install.sh touched outside the Omarchy theme directory
+# (Waybar, Cliamp). Paths that did not exist before are removed again.
+if [[ -f $backup_dir/files.manifest ]]; then
+  while IFS=$'\t' read -r dest name; do
+    [[ -n $dest && -n $name ]] || continue
+    mkdir -p "$(dirname -- "$dest")"
+    rm -rf -- "$dest"
+    cp -a -- "$backup_dir/files/$name" "$dest"
+  done < "$backup_dir/files.manifest"
+fi
+if [[ -f $backup_dir/files.created ]]; then
+  while IFS= read -r dest; do
+    [[ -n $dest ]] || continue
+    rm -f -- "$dest"
+  done < "$backup_dir/files.created"
+fi
+
+# Compatibility with backups written before external-file tracking existed.
+if [[ ! -f $backup_dir/files.manifest && ! -f $backup_dir/files.created ]]; then
+  rm -f -- "$HOME/.config/cliamp/themes/reze.toml"
+  if [[ -f "$HOME/.config/cliamp/config.toml" ]] && grep -q "reze" "$HOME/.config/cliamp/config.toml" 2>/dev/null; then
+    rm -f -- "$HOME/.config/cliamp/config.toml"
+  fi
+fi
+
 previous_background=$(<"$backup_dir/previous-background")
 if [[ -f $previous_background ]]; then
   omarchy theme bg set "$previous_background"
 fi
 
-# Restart Hyprland and terminal to apply restored config
+# Restart Hyprland, terminal, and Waybar to apply restored config
 omarchy-restart-hyprctl 2>/dev/null || true
 omarchy-restart-terminal 2>/dev/null || true
-
-# Clean up cliamp theme
-if [[ -f "$HOME/.config/cliamp/themes/reze.toml" ]]; then
-  rm -f -- "$HOME/.config/cliamp/themes/reze.toml"
-fi
-if [[ -f "$HOME/.config/cliamp/config.toml" ]] && grep -q "reze" "$HOME/.config/cliamp/config.toml" 2>/dev/null; then
-  rm -f -- "$HOME/.config/cliamp/config.toml"
-fi
+killall -SIGUSR2 waybar 2>/dev/null || true
 
 rm -f -- "$latest_file"
 echo "Reze theme removed and the previous configuration restored."

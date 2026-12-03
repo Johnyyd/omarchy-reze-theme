@@ -31,6 +31,27 @@ fi
 
 mkdir -p "$backup_dir" "$(dirname -- "$theme_dir")"
 
+# Back up every file we touch outside the Omarchy theme directory. Files that
+# do not exist yet are recorded only when install actually creates them, so
+# uninstall never removes something the user added later.
+backup_external_file() {
+  local src="$1" name="$2"
+  if [[ -e $src || -L $src ]]; then
+    mkdir -p "$backup_dir/files"
+    cp -a -- "$src" "$backup_dir/files/$name"
+    printf '%s\t%s\n' "$src" "$name" >> "$backup_dir/files.manifest"
+  fi
+}
+
+mark_created() {
+  printf '%s\n' "$1" >> "$backup_dir/files.created"
+}
+
+backup_external_file "$HOME/.config/waybar/style.css" waybar-style.css
+backup_external_file "$HOME/.config/waybar/config.jsonc" waybar-config.jsonc
+backup_external_file "$HOME/.config/cliamp/config.toml" cliamp-config.toml
+backup_external_file "$HOME/.config/cliamp/themes/reze.toml" cliamp-theme.toml
+
 previous_theme=""
 if [[ -f $current_theme_file ]]; then
   previous_theme=$(<"$current_theme_file")
@@ -67,15 +88,17 @@ done
 
 mkdir -p "$theme_dir" "$template_dir"
 
-# Copy only theme configuration files that Omarchy allows for repo-installed themes:
-# - CSS/JSON theme files, wallpapers, icons, preview images
-# NOT: Lua configs, terminal configs, vscode.json (Omarchy ignores these in repo themes)
+# This is a user-owned theme, not a clone from an untrusted repository, so
+# Omarchy stages every file here (including Lua). Keep the list explicit so
+# unrelated working files never leak into the runtime theme.
 config_files=(
   colors.toml colors.css shell.toml obsidian.css
   hyprland-preview-share-picker.css gtk.css waybar.css waybar.jsonc
   aether.zed.json vscode-theme.json aether.override.css
   hyprlock.conf
   kitty.conf.tpl alacritty.toml.tpl ghostty.conf.tpl foot.ini.tpl cliamp.toml.tpl
+  hyprland.lua gum_env.lua neovim.lua helix.toml cliamp.toml
+  pi.json claude.json
   btop.theme cava_theme fastfetch.jsonc
   mako.ini swayosd.css walker.css warp.yaml
   chromium.theme icons.theme keyboard.rgb
@@ -97,30 +120,30 @@ for tpl in "${template_files[@]}"; do
   fi
 done
 
-# Ensure .git exists in the theme dir so Omarchy treats it as a repo-installed theme,
-# keeping runtime configurations identical to `omarchy-theme-install`.
-if [[ ! -d "$theme_dir/.git" ]]; then
-  git -C "$theme_dir" init -q 2>/dev/null || true
-fi
-
 find "$repo_dir" -maxdepth 1 -type f -printf '%f\n' | sort > "$backup_dir/installed-files"
 
 printf '%s\n' "$backup_dir" > "$state_dir/latest-backup"
 
 omarchy theme set "$theme_name"
 
-# Apply Reze Hyprland configuration
-cp -- "$repo_dir/hyprland.lua" "$runtime_theme_dir/hyprland.lua"
+# Hyprland config is staged by Omarchy from the theme directory; only reload it.
 omarchy-restart-hyprctl 2>/dev/null || true
 
 # Clean up any leftover color customizations in VS Code settings that would override the theme
 for settings_path in "${vscode_settings[@]}"; do
   if [[ -f "$settings_path" ]] && command -v jq >/dev/null 2>&1; then
-    jq 'del(.["workbench.colorCustomizations"], .["editor.tokenColorCustomizations"], .["editor.semanticTokenColorCustomizations"])' "$settings_path" > "$settings_path.tmp" && mv "$settings_path.tmp" "$settings_path"
+    if jq 'del(.["workbench.colorCustomizations"], .["editor.tokenColorCustomizations"], .["editor.semanticTokenColorCustomizations"])' "$settings_path" > "$settings_path.tmp"; then
+      mv -- "$settings_path.tmp" "$settings_path"
+    else
+      # settings.json is JSONC; jq rejects comments/trailing commas. Leave the
+      # file untouched instead of leaving a partial .tmp behind.
+      rm -f -- "$settings_path.tmp"
+    fi
   fi
 done
 
 # Sync VS Code theme extension and settings with the new theme colors
+mkdir -p "$runtime_theme_dir"
 cp -- "$repo_dir/vscode-theme.json" "$runtime_theme_dir/vscode-theme.json"
 omarchy-theme-set-vscode 2>/dev/null || true
 
@@ -135,9 +158,18 @@ omarchy-restart-terminal 2>/dev/null || true
 # Sync cliamp theme configuration
 if command -v cliamp >/dev/null 2>&1 || [[ -d "$HOME/.config/cliamp" ]]; then
   mkdir -p "$HOME/.config/cliamp/themes"
+  [[ -e "$HOME/.config/cliamp/themes/reze.toml" ]] || mark_created "$HOME/.config/cliamp/themes/reze.toml"
   cp -- "$repo_dir/cliamp.toml" "$HOME/.config/cliamp/themes/reze.toml"
-  if [[ ! -f "$HOME/.config/cliamp/config.toml" ]] || ! grep -q "reze" "$HOME/.config/cliamp/config.toml" 2>/dev/null; then
-    printf 'theme = "reze"\n' > "$HOME/.config/cliamp/config.toml"
+  cliamp_config="$HOME/.config/cliamp/config.toml"
+  if [[ -f $cliamp_config ]]; then
+    if grep -qE '^[[:space:]]*theme[[:space:]]*=' "$cliamp_config"; then
+      sed -i -E 's/^[[:space:]]*theme[[:space:]]*=.*/theme = "reze"/' "$cliamp_config"
+    else
+      printf '\ntheme = "reze"\n' >> "$cliamp_config"
+    fi
+  else
+    mark_created "$cliamp_config"
+    printf 'theme = "reze"\n' > "$cliamp_config"
   fi
   cliamp theme reze 2>/dev/null || true
 fi
@@ -145,9 +177,11 @@ fi
 # Sync Waybar configuration
 if command -v waybar >/dev/null 2>&1 || [[ -d "$HOME/.config/waybar" ]]; then
   mkdir -p "$HOME/.config/waybar"
+  [[ -e "$HOME/.config/waybar/style.css" ]] || mark_created "$HOME/.config/waybar/style.css"
   cp -- "$repo_dir/waybar.css" "$HOME/.config/waybar/style.css"
   if [[ ! -f "$HOME/.config/waybar/config" && ! -f "$HOME/.config/waybar/config.jsonc" ]]; then
     if [[ -f "$repo_dir/waybar.jsonc" ]]; then
+      mark_created "$HOME/.config/waybar/config.jsonc"
       cp -- "$repo_dir/waybar.jsonc" "$HOME/.config/waybar/config.jsonc"
     fi
   elif [[ -f "$HOME/.config/waybar/config.jsonc" ]] && grep -q "sway/workspaces" "$HOME/.config/waybar/config.jsonc" 2>/dev/null; then
