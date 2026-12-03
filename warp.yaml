@@ -13,7 +13,7 @@ terminal_colors:
     yellow:  "#EAE43E"
     blue:    "#8B84B8"
     magenta: "#855E8D"
-    cyan:    "#94BA81"
+    cyan:    "#7FC8C0"
     white:   "#EFECF4"
   bright:
     black:   "#9488AE"
@@ -22,5 +22,5 @@ terminal_colors:
     yellow:  "#EAE43E"
     blue:    "#7F8CFF"
     magenta: "#855E8D"
-    cyan:    "#FE4646"
+    cyan:    "#9ADBD1"
     white:   "#EFECF4"

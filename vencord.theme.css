@@ -12,7 +12,7 @@
   --color03: #EAE43E;
   --color04: #8B84B8;
   --color05: #855E8D;
-  --color06: #94BA81;
+  --color06: #7FC8C0;
   --color07: #EFECF4;
   --color08: #9488AE;
   --color09: #FF003C;
@@ -20,7 +20,7 @@
   --color11: #EAE43E;
   --color12: #7F8CFF;
   --color13: #855E8D;
-  --color14: #FE4646;
+  --color14: #9ADBD1;
   --color15: #EFECF4;
 
   --sm-void: #26173E;
@@ -54,14 +54,14 @@
 .theme-midnight,
 .visual-refresh {
   --background-primary: var(--sm-bg) !important;
-  --background-secondary: #353533 !important;
+  --background-secondary: #3E3633 !important;
   --background-secondary-alt: var(--sm-panel) !important;
   --background-tertiary: var(--sm-void) !important;
   --background-accent: var(--sm-panel-hi) !important;
   --background-floating: var(--sm-shell-strong) !important;
 
-  --background-base-lowest: #191917 !important;
-  --background-base-lower: #222220 !important;
+  --background-base-lowest: #1A0E2B !important;
+  --background-base-lower: #211437 !important;
   --background-base-low: var(--sm-bg) !important;
   --background-base-high: var(--sm-panel-hi) !important;
   --background-base-higher: var(--sm-panel-top) !important;
@@ -72,8 +72,8 @@
   --background-surface-highest: color-mix(in srgb, var(--sm-panel-top) 88%, white) !important;
   --bg-surface-raised: var(--sm-panel) !important;
   --bg-surface-overlay: var(--sm-shell) !important;
-  --bg-base-secondary: #353533 !important;
-  --bg-base-tertiary: #191917 !important;
+  --bg-base-secondary: #3E3633 !important;
+  --bg-base-tertiary: #1A0E2B !important;
   --bg-overlay-2: color-mix(in srgb, var(--sm-panel) 90%, black) !important;
   --bg-overlay-3: color-mix(in srgb, var(--sm-panel-hi) 92%, black) !important;
 
@@ -150,7 +150,7 @@ body,
     radial-gradient(circle at 18% 10%, color-mix(in srgb, var(--color01) 16%, transparent) 0%, transparent 28%),
     radial-gradient(circle at 84% 18%, color-mix(in srgb, var(--color13) 12%, transparent) 0%, transparent 24%),
     radial-gradient(circle at 16% 86%, color-mix(in srgb, var(--color02) 10%, transparent) 0%, transparent 28%),
-    linear-gradient(180deg, #141a24 0%, #090d13 100%) !important;
+    linear-gradient(180deg, #1A0E2B 0%, #26173E 100%) !important;
 }
 
 body {
@@ -176,9 +176,9 @@ body {
   transition: border-color 0.2s ease !important;
   background:
     linear-gradient(180deg,
-      color-mix(in srgb, var(--color01) 42%, #21163a) 0%,
-      color-mix(in srgb, var(--color01) 16%, #181230) 44%,
-      #121128 100%) !important;
+      color-mix(in srgb, var(--color01) 42%, #211437) 0%,
+      color-mix(in srgb, var(--color01) 16%, #1F1233) 44%,
+      #1A0E2B 100%) !important;
   mask: none !important;
   -webkit-mask: none !important;
   mask-image: none !important;
@@ -211,7 +211,7 @@ body {
 [class*="contentRegion_"] {
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--color02) 16%, transparent) 0%, transparent 36%),
-    linear-gradient(180deg, #182030 0%, #121a26 100%) !important;
+    linear-gradient(180deg, #1F1233 0%, #1A0E2B 100%) !important;
   border: 1px solid var(--sm-green-line) !important;
   border-radius: 12px !important;
   overflow: hidden !important;
@@ -276,7 +276,7 @@ div[class*="messagesWrapper"] > div[class*="scroller"] {
 [class*="panels_"] {
   background:
     linear-gradient(135deg, color-mix(in srgb, var(--color02) 20%, transparent) 0%, transparent 52%),
-    linear-gradient(180deg, #141f22 0%, #0e1a1e 100%) !important;
+    linear-gradient(180deg, #1F1233 0%, #1A0E2B 100%) !important;
   border: 1px solid var(--sm-pink-line) !important;
   border-radius: 12px !important;
   /* Let promo/account popouts render outside the account panel so their controls stay clickable. */
@@ -303,8 +303,8 @@ div[class*="messagesWrapper"] > div[class*="scroller"] {
 section.title_f75fb0.container__9293f {
   background:
     linear-gradient(90deg,
-      color-mix(in srgb, var(--color01) 30%, #1e2640) 0%,
-      color-mix(in srgb, var(--color02) 16%, #18243a) 100%) !important;
+      color-mix(in srgb, var(--color01) 30%, #211437) 0%,
+      color-mix(in srgb, var(--color02) 16%, #1F1233) 100%) !important;
   border: 1px solid color-mix(in srgb, var(--color01) 30%, transparent) !important;
   border-radius: 10px !important;
   box-shadow:

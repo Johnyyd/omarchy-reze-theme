@@ -21,7 +21,7 @@ return {
         yellow = "#EAE43E",
         orange = "#f18902",
         green = "#94BA81",
-        cyan = "#94BA81",
+        cyan = "#7FC8C0",
         blue = "#8B84B8",
         magenta = "#855E8D",
         brown = "#725641",
@@ -29,7 +29,7 @@ return {
         bright_red = "#FF003C",
         bright_yellow = "#EAE43E",
         bright_green = "#94BA81",
-        bright_cyan = "#fe4646",
+        bright_cyan = "#9ADBD1",
         bright_blue = "#7F8CFF",
         bright_magenta = "#855E8D",
 
