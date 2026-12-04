@@ -148,10 +148,13 @@ omarchy theme set "$theme_name"
 # Hyprland config is staged by Omarchy from the theme directory; only reload it.
 omarchy-restart-hyprctl 2>/dev/null || true
 
-# Clean up any leftover color customizations in VS Code settings that would override the theme
+# Clean up any leftover color customizations in VS Code settings that would override the theme,
+# and enable VS Code's built-in frosted-glass blur (VS Code 1.149+ "modernUI").
+# `vscode-theme.json` cannot carry blur; blur lives in settings.json, not the color theme.
+vscode_glass=' + {"workbench.experimental.modernUI": true, "workbench.modernUIFrostedGlass": true, "workbench.modernUIFrostedGlassOpacity": 75}'
 for settings_path in "${vscode_settings[@]}"; do
   if [[ -f "$settings_path" ]] && command -v jq >/dev/null 2>&1; then
-    if jq 'del(.["workbench.colorCustomizations"], .["editor.tokenColorCustomizations"], .["editor.semanticTokenColorCustomizations"])' "$settings_path" > "$settings_path.tmp"; then
+    if jq 'del(.["workbench.colorCustomizations"], .["editor.tokenColorCustomizations"], .["editor.semanticTokenColorCustomizations"])'"$vscode_glass" "$settings_path" > "$settings_path.tmp"; then
       mv -- "$settings_path.tmp" "$settings_path"
     else
       # settings.json is JSONC; jq rejects comments/trailing commas. Leave the

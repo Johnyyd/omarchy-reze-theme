@@ -228,9 +228,9 @@ def main() -> int:
             fail(f"missing {name}")
             continue
         s = p.read_text()
-        if bg and bg not in s.upper():
+        if bg and bg not in s.upper() and bg.lstrip("#") not in s.upper():
             fail(f"{name} missing background {bg}")
-        if fg and fg not in s.upper():
+        if fg and fg not in s.upper() and fg.lstrip("#") not in s.upper():
             fail(f"{name} missing foreground {fg}")
 
     # no leftover template placeholders in generated terminals.
@@ -287,9 +287,9 @@ def main() -> int:
     for i in range(8):
         normal = flat.get(f"color{i}")
         bright = flat.get(f"color{i + 8}")
-        if normal and not re.search(rf"\bregular{i}={re.escape(normal)}\b", foot, re.I):
+        if normal and not re.search(rf"\bregular{i}={re.escape(normal.lstrip('#'))}\b", foot, re.I):
             fail(f"foot.ini regular{i} != {normal}")
-        if bright and not re.search(rf"\bbright{i}={re.escape(bright)}\b", foot, re.I):
+        if bright and not re.search(rf"\bbright{i}={re.escape(bright.lstrip('#'))}\b", foot, re.I):
             fail(f"foot.ini bright{i} != {bright}")
 
     # alacritty.toml

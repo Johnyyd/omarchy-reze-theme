@@ -1,6 +1,13 @@
 foreground            {{ foreground }}
 background            {{ background }}
 background_opacity    0.80
+# Frosted-glass blur behind the transparent background. Kitty asks the
+# compositor (ext-background-effect / KWin); Hyprland `decoration.blur` also
+# blurs transparent windows. Requires background_opacity < 1.
+background_blur       1
+# Allow Omarchy Glassy reloads to change opacity; kitty only permits opacity
+# changes when this is enabled from launch.
+dynamic_background_opacity yes
 
 selection_foreground  {{ selection_foreground }}
 selection_background {{ selection_background }}

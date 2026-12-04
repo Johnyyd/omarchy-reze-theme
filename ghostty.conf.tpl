@@ -1,7 +1,10 @@
 background = {{ background }}
 foreground = {{ foreground }}
 background-opacity = 0.80
-background-blur = false
+# Frosted-glass blur behind the transparent background. On Wayland, Ghostty
+# uses ext-background-effect-v1; the compositor's own blur (e.g. Hyprland
+# `decoration.blur`) controls how it looks. Any positive integer works on Linux.
+background-blur = true
 cursor-color = {{ cursor }}
 selection-background = {{ selection_background }}
 selection-foreground = {{ selection_foreground }}

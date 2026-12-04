@@ -9,18 +9,18 @@ Reze is a dark atmospheric Omarchy theme inspired by Tatsuki Fujimoto's *Chainsa
 ## Install
 
 ### Option 1: Complete local install (Recommended)
-For a complete install with automatic backups, Lua configs, VS Code theme extension synchronization, transparent background window rules, and a clean uninstall path, run:
+For a complete install with automatic backups, Lua configs, VS Code theme extension synchronization, transparent + frosted-glass blur window rules, and a clean uninstall path, run:
 
 ```bash
 ./install.sh
 ```
 
 - Installs Reze as a user-owned Omarchy theme, including `hyprland.lua`, `gum_env.lua`, `neovim.lua`, and `helix.toml`.
-- Configures Kitty, Alacritty, Ghostty, and Foot with transparent backgrounds (`0.80`); ships Warp colors in `warp.yaml` without changing Warp opacity.
-- Configures Hyprland with chromatic border gradients (`#8B84B8` -> `#855E8D` -> `#94BA81`) and transparency rules for VS Code, Cursor, and VSCodium.
+- Configures Kitty, Alacritty, Ghostty, and Foot with transparent backgrounds (`0.80`) plus blur (`background_blur`, `blur`, `background-blur`, `window.blur`, foot `blur=yes`); ships Warp colors in `warp.yaml` without changing Warp opacity.
+- Configures Hyprland with chromatic border gradients (`#8B84B8` -> `#855E8D` -> `#94BA81`), frosted-glass blur, and transparency rules for VS Code, Cursor, and VSCodium.
 - Automatically generates and synchronizes the rich Reze color theme extension for VS Code / Cursor.
 - Backs up the previous theme, wallpaper, Waybar, Cliamp, and editor settings. `./uninstall.sh` restores all of them.
-- Installs the terminal templates in `~/.config/omarchy/themed/`. Those templates are global, so while Reze is installed they also set the `0.80` terminal opacity for other Omarchy themes. `./uninstall.sh` restores the previous templates.
+- Installs the terminal templates in `~/.config/omarchy/themed/`. Those templates are global, so while Reze is installed they also set the `0.80` terminal opacity and blur for other Omarchy themes. `./uninstall.sh` restores the previous templates.
 
 Restore previous configuration at any time with:
 
@@ -42,8 +42,8 @@ the Waybar/Cliamp changes. Use Option 1 if you want those.
 
 ## What's Included
 
-- **Hyprland Window Rules**: Window transparency rules (`0.80` active, `0.75` inactive) for VS Code, Cursor, VSCodium, Antigravity IDE, GitHub Desktop, Obsidian, Zed, Discord, Slack, Telegram, Spotify, and Nautilus.
-- **Terminals**: Clean transparent background configurations (`0.80` opacity, blur disabled) for Kitty, Alacritty, Ghostty, and Foot; Warp colors in `warp.yaml` (opacity unchanged).
+- **Hyprland Window Rules**: Window transparency rules (`0.80` active, `0.75` inactive) for VS Code, Cursor, VSCodium, Antigravity IDE, GitHub Desktop, Obsidian, Zed, Discord, Slack, Telegram, Spotify, and Nautilus, plus frosted-glass `decoration.blur` (matches Omarchy Glassy: `size 4`, `passes 2`, `brightness 0.75`, `vibrancy 0.35`) applied to every see-through window.
+- **Terminals**: Frosted-glass transparent background configurations (`0.80` opacity, blur enabled) for Kitty, Alacritty, Ghostty, and Foot; Warp colors in `warp.yaml` (opacity unchanged). Blur needs a transparent background plus a compositor with blur support (Hyprland `decoration.blur`, `ext-background-effect-v1`).
 - **TUIs & Monitors**: Native transparent terminal backgrounds for `btop` (`main_bg=""`), `helix` (`ui.background={}`), and `neovim`. Custom meter gradients and audio waveforms in `btop` and `cava`.
 - **VS Code / Cursor / VSCodium**: Full multi-color syntax highlighting (`vscode-theme.json`) covering TextMate scopes and semantic tokens:
   - **Keywords & Control Flow**: `#FF003C` (Bomb Devil Crimson) & `#FE4646` (Blast Coral)

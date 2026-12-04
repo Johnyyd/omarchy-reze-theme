@@ -1,5 +1,8 @@
 [window]
 opacity = 0.80
+# Request blur behind the transparent background. Alacritty's own blur works on
+# macOS/KDE; on Wayland compositors such as Hyprland `decoration.blur` blurs it.
+blur = true
 
 [colors.primary]
 background = "#26173E"
